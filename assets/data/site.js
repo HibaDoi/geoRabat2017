@@ -1,5 +1,5 @@
 /* =====================================================================
-   3D GeoInfo | SDSC 2027 – Rabat
+   3D GeoInfo | SDSC 2027, Rabat
    ---------------------------------------------------------------------
    ALL EDITABLE CONTENT LIVES HERE.
    Organisers: edit the values below, save, and reload index.html.
@@ -19,7 +19,13 @@ window.SITE = {
     hostShort: "IAV Hassan II",
     host: "Institut Agronomique et Vétérinaire Hassan II (IAV Hassan II)",
     address: "Madinat Al Irfane, B.P. 6202, Rabat-Instituts, 10101 Rabat, Morocco",
-    email: "contact@3dgeoinfo-sdsc2027.org",          // TBC – replace with the real mailbox
+    // Zoho Mail: contact@ is the mailbox, the other three are aliases delivered to it
+    emails: {
+      contact: "contact@georabat2027.com",          // general questions
+      sponsorship: "sponsorship@georabat2027.com",  // sponsors and exhibitors
+      program: "program@georabat2027.com",          // papers, ConfTool, workshops, programme
+      registration: "registration@georabat2027.com" // registration, payment, invoices, invitation letters
+    },
     conftool: "https://www.conftool.org/3dgeoinfo-sdsc2027/", // TBC – create the ConfTool instance
     hashtag: "#GeoRabat2027",
     // Map centre for the venue (approximate – adjust if needed)
@@ -85,7 +91,7 @@ window.SITE = {
   /* ---------- Committees ---------- */
   chairs: [
     { role: "General Chair", name: "To be announced", affiliation: "IAV Hassan II, Morocco", photo: "" },
-    { role: "3D GeoInfo Co-Chair", name: "To be announced", affiliation: "ISPRS WG IV – 3D GeoInfo", photo: "" },
+    { role: "3D GeoInfo Co-Chair", name: "To be announced", affiliation: "ISPRS, 3D GeoInfo", photo: "" },
     { role: "SDSC Co-Chair", name: "To be announced", affiliation: "Urban Data Management Society (UDMS)", photo: "" }
   ],
   organisingCommittee: [
@@ -105,7 +111,7 @@ window.SITE = {
     {
       title: "Call for workshops and tutorials",
       chairs: "Open call",
-      description: "Proposals for half-day or full-day workshops and hands-on tutorials on Day 1 (Monday 4 October) are welcome. Send a one-page proposal (title, organisers, format, expected audience) to the organising committee.",
+      description: "Proposals for half-day or full-day workshops and hands-on tutorials on Day 1 (Monday 4 October) are welcome. Send a one-page proposal (title, organisers, format, expected audience) to program@georabat2027.com.",
       tbc: true
     }
   ],
@@ -115,50 +121,50 @@ window.SITE = {
     {
       day: "Day 1", date: "Mon 4 Oct", label: "Workshops & tutorials",
       items: [
-        { time: "09:00 – 12:30", title: "Workshop / tutorial slot 1", where: "IAV Hassan II" },
-        { time: "12:30 – 14:00", title: "Lunch", where: "" },
-        { time: "14:00 – 17:30", title: "Workshop / tutorial slot 2", where: "IAV Hassan II" },
-        { time: "17:30 – 19:00", title: "Early registration", where: "Registration desk" }
+        { time: "09:00–12:30", title: "Workshops and tutorials (morning)", where: "IAV Hassan II" },
+        { time: "12:30–14:00", title: "Lunch", where: "" },
+        { time: "14:00–17:30", title: "Workshops and tutorials (afternoon)", where: "IAV Hassan II" },
+        { time: "17:30–19:00", title: "Early registration", where: "Registration desk" }
       ]
     },
     {
       day: "Day 2", date: "Tue 5 Oct", label: "3D GeoInfo",
       items: [
-        { time: "08:30 – 09:30", title: "Registration", where: "Registration desk" },
-        { time: "09:30 – 10:00", title: "Opening ceremony", where: "Main auditorium" },
-        { time: "10:00 – 11:00", title: "Keynote 1", where: "Main auditorium" },
-        { time: "11:30 – 13:00", title: "Parallel sessions – 3D data acquisition & reconstruction / 3D data management", where: "Rooms A & B" },
-        { time: "14:00 – 15:30", title: "Parallel sessions – BIM–GIS integration / Semantic enrichment & GeoAI", where: "Rooms A & B" },
-        { time: "16:00 – 17:30", title: "Parallel sessions – 3D visualisation & XR / Applications", where: "Rooms A & B" },
+        { time: "08:30–09:30", title: "Registration", where: "Registration desk" },
+        { time: "09:30–10:00", title: "Opening ceremony", where: "Main auditorium" },
+        { time: "10:00–11:00", title: "Keynote 1", where: "Main auditorium" },
+        { time: "11:30–13:00", title: "Parallel sessions: 3D data acquisition & reconstruction; 3D data management", where: "Rooms A & B" },
+        { time: "14:00–15:30", title: "Parallel sessions: BIM–GIS integration; Semantic enrichment & GeoAI", where: "Rooms A & B" },
+        { time: "16:00–17:30", title: "Parallel sessions: 3D visualisation & XR; Applications", where: "Rooms A & B" },
         { time: "19:00", title: "Welcome reception", where: "TBC" }
       ]
     },
     {
       day: "Day 3", date: "Wed 6 Oct", label: "Joint day",
       items: [
-        { time: "09:00 – 10:00", title: "Keynote 2", where: "Main auditorium" },
-        { time: "10:30 – 12:30", title: "Common session – Urban digital twins for African and Mediterranean cities", where: "Main auditorium" },
-        { time: "14:00 – 15:30", title: "Panel – GeoAI-ready smart cities", where: "Main auditorium" },
-        { time: "16:00 – 17:30", title: "Government, industry & sponsor session", where: "Main auditorium" },
+        { time: "09:00–10:00", title: "Keynote 2", where: "Main auditorium" },
+        { time: "10:30–12:30", title: "Common session: Urban digital twins for African and Mediterranean cities", where: "Main auditorium" },
+        { time: "14:00–15:30", title: "Panel: GeoAI-ready smart cities", where: "Main auditorium" },
+        { time: "16:00–17:30", title: "Government, industry & sponsor session", where: "Main auditorium" },
         { time: "20:00", title: "Gala dinner", where: "TBC" }
       ]
     },
     {
       day: "Day 4", date: "Thu 7 Oct", label: "SDSC",
       items: [
-        { time: "09:00 – 10:00", title: "Keynote 3", where: "Main auditorium" },
-        { time: "10:30 – 12:30", title: "Parallel sessions – City analytics / Mobility & transportation", where: "Rooms A & B" },
-        { time: "13:30 – 14:30", title: "Poster session", where: "Foyer" },
-        { time: "14:30 – 16:00", title: "Parallel sessions – IoT & monitoring / Energy & net-zero cities", where: "Rooms A & B" },
-        { time: "16:30 – 17:30", title: "Keynote 4", where: "Main auditorium" }
+        { time: "09:00–10:00", title: "Keynote 3", where: "Main auditorium" },
+        { time: "10:30–12:30", title: "Parallel sessions: City analytics; Mobility & transportation", where: "Rooms A & B" },
+        { time: "13:30–14:30", title: "Poster session", where: "Foyer" },
+        { time: "14:30–16:00", title: "Parallel sessions: IoT & monitoring; Energy & net-zero cities", where: "Rooms A & B" },
+        { time: "16:30–17:30", title: "Keynote 4", where: "Main auditorium" }
       ]
     },
     {
       day: "Day 5", date: "Fri 8 Oct", label: "SDSC & closing",
       items: [
-        { time: "09:00 – 10:30", title: "Parallel sessions – Citizen participation & open data / Resilience & disaster management", where: "Rooms A & B" },
-        { time: "11:00 – 12:00", title: "Best paper awards & closing ceremony", where: "Main auditorium" },
-        { time: "14:00 – 18:00", title: "Technical tour – Kasbah of the Udayas, Chellah and the Bouregreg valley", where: "Departure from IAV Hassan II" }
+        { time: "09:00–10:30", title: "Parallel sessions: Citizen participation & open data; Resilience & disaster management", where: "Rooms A & B" },
+        { time: "11:00–12:00", title: "Best paper awards & closing ceremony", where: "Main auditorium" },
+        { time: "14:00–18:00", title: "Technical tour: Kasbah of the Udayas, Chellah and the Bouregreg valley", where: "Departure from IAV Hassan II" }
       ]
     }
   ],
@@ -185,7 +191,7 @@ window.SITE = {
     extras: [
       { label: "Accompanying person (social events only)" },
       { label: "Each additional paper (beyond the first)" },
-      { label: "Workshop / tutorial (Day 1, Monday)" }
+      { label: "Workshop or tutorial on Day 1 (Monday)" }
     ],
     includes: [
       "Access to all sessions of the selected package",
@@ -196,17 +202,33 @@ window.SITE = {
     ]
   },
 
-  /* ---------- Sponsorship tiers (prices on request) ---------- */
-  sponsorTiers: [
-    { name: "Platinum", colour: "#7f8c9a",
-      benefits: ["Prominent logo on website, programme and stage backdrop", "Plenary presentation slot (15 min)", "3 full registrations", "Exhibition table", "Attendee list"] },
-    { name: "Gold", colour: "#d4a017",
-      benefits: ["Logo on website, programme and materials", "2 full registrations", "Exhibition table", "Attendee list"] },
-    { name: "Silver", colour: "#a9b1b8",
-      benefits: ["Logo on website and programme", "1 full registration", "Exhibition table", "Attendee list"] },
-    { name: "Bronze", colour: "#b5532a",
-      benefits: ["Logo on website and communications", "1 full registration", "Attendee list"] }
-  ],
+  /* ---------- Sponsorship (final, from the sponsorship dossier of 29 November 2026) ----------
+     `values` in each benefit row follow the order of `tiers`. Use "" for "not included". */
+  sponsorship: {
+    currency: "MAD",
+    tiers: [
+      { name: "Bronze",   price: "10,000",  colour: "#8a5a2b" },
+      { name: "Silver",   price: "30,000",  colour: "#8c8c8c" },
+      { name: "Gold",     price: "60,000",  colour: "#c4962c" },
+      { name: "Platinum", price: "100,000", colour: "#0b3d2a" }
+    ],
+    benefits: [
+      { label: "Full registrations",                      values: ["1", "1", "2", "3"] },
+      { label: "Logo on the website",                     values: ["Yes", "Yes", "Yes", "Yes"] },
+      { label: "Media and social media",                  values: ["Yes", "Yes", "Yes, plus press", "Yes, plus press"] },
+      { label: "Acknowledgement at the opening ceremony", values: ["", "Yes", "Yes", "Yes"] },
+      { label: "On-site signage",                         values: ["", "Yes", "Yes", "Yes"] },
+      { label: "Promotional screening",                   values: ["", "", "Yes", "Yes"] },
+      { label: "Exhibition space",                        values: ["", "", "Yes", "Priority"] },
+      { label: "Professional presentation",               values: ["", "", "Yes", "Yes"] },
+      { label: "Workshop proposal",                       values: ["", "", "", "Yes"] }
+    ],
+    // What each full registration offered to a sponsor covers
+    includes: ["all sessions", "coffee breaks", "lunches", "the gala dinner", "the official social programme"],
+    // Moments that can be sponsored on their own, outside the four packages
+    highlights: ["the gala dinner", "the coffee breaks", "the demonstration spaces", "the welcome desk"],
+    contactName: "Prof. Rafika Hajji"
+  },
 
   /* ---------- Logos (put files in assets/img/ and set `logo`) ---------- */
   supporters: [
@@ -219,17 +241,17 @@ window.SITE = {
     // { name: "Company", tier: "Gold", url: "https://…", logo: "assets/img/sponsors/company.png" }
   ],
   journalPartners: [
-    { name: "ISPRS International Journal of Geo-Information (MDPI)", note: "Special issue – to be confirmed", url: "https://www.mdpi.com/journal/ijgi" },
-    { name: "Geomatics (MDPI)", note: "Special issue – to be confirmed", url: "https://www.mdpi.com/journal/geomatics" }
+    { name: "ISPRS International Journal of Geo-Information (MDPI)", note: "special issue to be confirmed", url: "https://www.mdpi.com/journal/ijgi" },
+    { name: "Geomatics (MDPI)", note: "special issue to be confirmed", url: "https://www.mdpi.com/journal/geomatics" }
   ],
 
   /* ---------- Past editions (footer) ---------- */
   pastEditions: [
-    { year: 2026, label: "Sofia, Bulgaria – 21st 3D GeoInfo, 10th SDSC & 14th LADM/3D LA", url: "https://conference.gate-ai.eu/GeoSofia2026/" },
-    { year: 2025, label: "Kashiwa, Japan – 20th 3D GeoInfo & 9th SDSC", url: "https://www.csis.u-tokyo.ac.jp/3d_geoinfo_sdsc_2025/overview.html" },
-    { year: 2024, label: "Vigo, Spain – 19th 3D GeoInfo (with EG-ICE)", url: "https://3dgeoinfoeg-ice.webs.uvigo.es/" },
-    { year: 2024, label: "Athens, Greece – 8th SDSC", url: "https://tudelft3d.github.io/sdsc2024/" },
-    { year: 2023, label: "Munich, Germany – 18th 3D GeoInfo", url: "https://www.3dgeoinfo.org/3dgeoinfo/" },
-    { year: 2022, label: "Sydney, Australia – 17th 3D GeoInfo & 7th SDSC", url: "https://www.sdsc3dgeoinfo.unsw.edu.au/" }
+    { year: 2026, label: "Sofia, Bulgaria: 21st 3D GeoInfo, 10th SDSC and 14th LADM/3D LA", url: "https://conference.gate-ai.eu/GeoSofia2026/" },
+    { year: 2025, label: "Kashiwa, Japan: 20th 3D GeoInfo and 9th SDSC", url: "https://www.csis.u-tokyo.ac.jp/3d_geoinfo_sdsc_2025/overview.html" },
+    { year: 2024, label: "Vigo, Spain: 19th 3D GeoInfo (with EG-ICE)", url: "https://3dgeoinfoeg-ice.webs.uvigo.es/" },
+    { year: 2024, label: "Athens, Greece: 8th SDSC", url: "https://tudelft3d.github.io/sdsc2024/" },
+    { year: 2023, label: "Munich, Germany: 18th 3D GeoInfo", url: "https://www.3dgeoinfo.org/3dgeoinfo/" },
+    { year: 2022, label: "Sydney, Australia: 17th 3D GeoInfo and 7th SDSC", url: "https://www.sdsc3dgeoinfo.unsw.edu.au/" }
   ]
 };

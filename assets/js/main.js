@@ -1,5 +1,5 @@
 /* =====================================================================
-   3D GeoInfo | SDSC 2027 – Rabat   –   page behaviour + content rendering
+   3D GeoInfo | SDSC 2027, Rabat: page behaviour and content rendering
    Reads window.SITE (assets/data/site.js) and fills the page.
    ===================================================================== */
 (function () {
@@ -35,8 +35,14 @@
   const E = S.event || {};
   document.querySelectorAll("[data-event]").forEach((el) => { el.textContent = E[el.dataset.event] ?? ""; });
   document.querySelectorAll("a[data-href='conftool']").forEach((a) => { a.href = E.conftool || "#"; });
-  document.querySelectorAll("a[data-href='email']").forEach((a) => { a.href = "mailto:" + (E.email || ""); a.textContent = E.email || ""; });
-  document.title = `${E.shortTitle || "3D GeoInfo | SDSC 2027"} – ${E.city || "Rabat"}`;
+  // <a data-email="sponsorship"></a> becomes a mailto link to that address (falls back to contact@)
+  const mails = E.emails || {};
+  document.querySelectorAll("a[data-email]").forEach((a) => {
+    const addr = mails[a.dataset.email] || mails.contact || "";
+    a.href = "mailto:" + addr;
+    if (!a.textContent.trim()) a.textContent = addr;
+  });
+  document.title = `${E.shortTitle || "3D GeoInfo | SDSC 2027"}, ${(E.city || "Rabat").split(",")[0]}`;
   if (E.map) {
     const d = 0.012;
     const bbox = [E.map.lon - d, E.map.lat - d * 0.7, E.map.lon + d, E.map.lat + d * 0.7].join("%2C");
@@ -55,42 +61,48 @@
   setHTML("#topics-geoinfo", list(S.topics?.geoinfo));
   setHTML("#topics-sdsc", list(S.topics?.sdsc));
 
+  // A person counts as announced once the name is filled in and is not "To be announced"
+  const announced = (arr) => (arr || []).filter((p) => p.name && !/^to be announced$/i.test(p.name.trim()));
+  const notice = (msg) => `<div class="col-12"><p class="notice">${msg}</p></div>`;
+
   /* ---------- Committees ---------- */
-  setHTML("#chairs-grid", (S.chairs || []).map((p) => `
+  const chairs = announced(S.chairs);
+  setHTML("#chairs-grid", !chairs.length ? notice("The chairs will be announced here.") : chairs.map((p) => `
     <div class="col-sm-6 col-lg-4"><div class="person">
       ${avatar(p.photo)}
       <div class="role">${esc(p.role)}</div>
-      <h5>${esc(p.name)}</h5><p>${esc(p.affiliation)}</p>
+      <h3 class="h5">${esc(p.name)}</h3><p>${esc(p.affiliation)}</p>
     </div></div>`).join(""));
 
   const members = (sel, arr, emptyMsg) => {
-    if (!arr || !arr.length) { setHTML(sel, `<div class="notice">${emptyMsg}</div>`); return; }
+    if (!arr || !arr.length) { setHTML(sel, `<p class="notice">${emptyMsg}</p>`); return; }
     setHTML(sel, `<div class="member-grid">${arr.map((m) => `<div><strong>${esc(m.name)}</strong><span>${esc(m.affiliation)}</span></div>`).join("")}</div>`);
   };
-  members("#organising-list", S.organisingCommittee, "The local organising committee will be announced soon.");
-  members("#scientific-list", S.scientificCommittee, "The international scientific committee will be announced in early 2027.");
+  members("#organising-list", S.organisingCommittee, "The members of the local organising committee will be listed here.");
+  members("#scientific-list", S.scientificCommittee, "The scientific committee will be listed here in early 2027.");
 
   /* ---------- Keynotes & workshops ---------- */
-  setHTML("#keynotes-grid", (S.keynotes || []).map((k) => `
+  const keynotes = announced(S.keynotes);
+  setHTML("#keynotes-grid", !keynotes.length ? notice("Keynote speakers will be announced in 2027.") : keynotes.map((k) => `
     <div class="col-md-6 col-xl-4"><div class="card-soft"><div class="card-body keynote">
       ${avatar(k.photo)}
-      <div><h5>${esc(k.name)}</h5><div class="aff">${esc(k.affiliation)}</div>${k.talk ? `<div class="talk">${esc(k.talk)}</div>` : ""}</div>
+      <div><h3 class="h5">${esc(k.name)}</h3><div class="aff">${esc(k.affiliation)}</div>${k.talk ? `<div class="talk">${esc(k.talk)}</div>` : ""}</div>
     </div></div></div>`).join(""));
 
+  // An open call ("chairs" left as "Open call") is shown as plain text; real workshops get a title and organisers
   setHTML("#workshops-grid", (S.workshops || []).map((w) => `
-    <div class="col-md-6"><div class="card-soft accent"><div class="card-body">
-      <div class="icon"><i class="bi bi-tools"></i></div>
-      <h5>${esc(w.title)}${tbc(w.tbc)}</h5>
-      <div class="text-muted small mb-2">${esc(w.chairs)}</div>
+    <div class="workshop">
+      <h3 class="h5">${esc(w.title)}</h3>
+      ${w.chairs && !/^open call$/i.test(w.chairs) ? `<div class="text-muted small mb-2">${esc(w.chairs)}</div>` : ""}
       <p class="mb-0">${esc(w.description)}</p>
-    </div></div></div>`).join(""));
+    </div>`).join(""));
 
   /* ---------- Programme ---------- */
   const days = S.programme || [];
   setHTML("#schedule-tabs", days.map((d, i) => `
     <li class="nav-item" role="presentation">
       <button class="nav-link${i === 0 ? " active" : ""}" data-bs-toggle="pill" data-bs-target="#day-${i}" type="button" role="tab">
-        ${esc(d.day)}<small>${esc(d.date)} · ${esc(d.label)}</small></button></li>`).join(""));
+        ${esc(d.day)}<small>${esc(d.date)}</small><small>${esc(d.label)}</small></button></li>`).join(""));
   setHTML("#schedule-panes", days.map((d, i) => `
     <div class="tab-pane fade${i === 0 ? " show active" : ""}" id="day-${i}" role="tabpanel">
       <ul class="timeline">${d.items.map((it) => `
@@ -104,19 +116,28 @@
 
   /* ---------- Fees ---------- */
   const F = S.fees || { packages: [], extras: [], includes: [] };
-  setHTML("#fees-grid", (F.packages || []).map((p) => `
-    <div class="col-md-6 col-xl-4"><div class="card-soft fee-card">
-      <div class="head"><h5>${esc(p.name)}</h5><small>${esc(p.days)}</small></div>
-      <div class="card-body"><p class="mb-0">Regular and student fees to be announced.</p></div></div></div>`).join(""));
+  setHTML("#fees-grid", (F.packages || []).map((p) =>
+    `<li>${esc(p.name)}${p.days ? ` <span class="text-muted">(${esc(p.days)})</span>` : ""}</li>`).join(""));
   setHTML("#fees-extras", (F.extras || []).map((x) => `<li>${esc(x.label)}</li>`).join(""));
   setHTML("#fees-includes", (F.includes || []).map((x) => `<li>${esc(x)}</li>`).join(""));
 
-  /* ---------- Sponsorship tiers ---------- */
-  setHTML("#tiers-grid", (S.sponsorTiers || []).map((t) => `
-    <div class="col-sm-6 col-xl-3"><div class="card-soft tier" style="border-top-color:${esc(t.colour)}"><div class="card-body">
-      <h4>${esc(t.name)}</h4>
-      <ul class="check-list mt-3">${t.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-    </div></div></div>`).join(""));
+  /* ---------- Sponsorship packages ---------- */
+  const SP = S.sponsorship || { tiers: [], benefits: [] };
+  const joinList = (arr) => arr.length < 2 ? (arr[0] || "") : `${arr.slice(0, -1).join(", ")} and ${arr[arr.length - 1]}`;
+  setHTML("#tiers-head", `<tr><th scope="col">Benefit</th>${SP.tiers.map((t) => `
+    <th scope="col" class="tier-col" style="border-top-color:${esc(t.colour)}">${esc(t.name)}<span class="price">${esc(t.price)} ${esc(SP.currency)}</span></th>`).join("")}</tr>`);
+  setHTML("#tiers-body", SP.benefits.map((b) => `<tr><th scope="row">${esc(b.label)}</th>${b.values.map((v) =>
+    v ? `<td>${esc(v)}</td>` : `<td class="none"><span aria-hidden="true">–</span><span class="visually-hidden">Not included</span></td>`).join("")}</tr>`).join(""));
+  // Phones: one block per package listing only what it includes ("Yes" is implied, other values are shown)
+  setHTML("#tiers-stack", SP.tiers.map((t, i) => `
+    <div class="tier-block" style="border-left-color:${esc(t.colour)}">
+      <h3 class="h5">${esc(t.name)} <span class="price">${esc(t.price)} ${esc(SP.currency)}</span></h3>
+      <ul class="plain-list">${SP.benefits.filter((b) => b.values[i]).map((b) =>
+        `<li>${esc(b.label)}${b.values[i] === "Yes" ? "" : b.values[i].startsWith("Yes, ") ? `, ${esc(b.values[i].slice(5))}` : `: ${esc(b.values[i])}`}</li>`).join("")}</ul>
+    </div>`).join(""));
+  setText("#sp-includes", joinList(SP.includes || []));
+  setText("#sp-highlights", joinList(SP.highlights || []));
+  setText("#sp-contact-name", SP.contactName || "");
 
   /* ---------- Logos ---------- */
   const tile = (o) => `<a class="logo-tile" href="${esc(o.url || "#")}" target="_blank" rel="noopener">
@@ -125,13 +146,13 @@
   setHTML("#supporters-grid", (S.supporters || []).map(tile).join(""));
   const sponsors = S.sponsors || [];
   setHTML("#sponsors-grid", sponsors.length ? sponsors.map(tile).join("")
-    : `<div class="logo-tile placeholder"><div class="name">Your logo here</div><div class="full">Become a sponsor of 3D GeoInfo | SDSC 2027</div></div>`);
+    : `<p class="text-muted mb-0">Sponsors will be listed here as agreements are signed. See <a href="#besponsor">Become a sponsor</a>.</p>`);
   setHTML("#journals-list", (S.journalPartners || []).map((j) =>
-    `<li><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.name)}</a> <span class="text-muted">– ${esc(j.note)}</span></li>`).join(""));
+    `<li><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.name)}</a>${j.note ? `<span class="text-muted">, ${esc(j.note)}</span>` : ""}</li>`).join(""));
 
   /* ---------- Past editions ---------- */
   setHTML("#past-editions", (S.pastEditions || []).map((p) =>
-    `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${p.year} · ${esc(p.label)}</a></li>`).join(""));
+    `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="yr">${esc(p.year)}</span>${esc(p.label)}</a></li>`).join(""));
 
   setText("#year", new Date().getFullYear());
 

@@ -5,9 +5,14 @@ Smart Data and Smart Cities Conference (SDSC), Rabat, Morocco, 4–8 October 202
 
 ## Design
 
-This is version 1, "Kasbah blue": a full-width Rabat photo hero with a centred title, boxed cards with
-icons, and 21 sections modelled on GeoSofia 2026. Colours are Kasbah blue, terracotta and gold; type is
-Raleway and Roboto. Other design versions are kept locally in `versions/` and are not published.
+This is version 1, "Kasbah blue": a full-width Rabat photo hero with a centred title and 21 sections
+modelled on GeoSofia 2026. Section headings are left-aligned, cards have a hairline border and no shadow,
+and buttons have small square corners. Colours are Kasbah blue, terracotta and gold; type is Raleway and
+Roboto. Other design versions are kept locally in `versions/` and are not published.
+
+Writing rules for the page: no "·" separators, no dashes used as punctuation (en dashes only in ranges such
+as 4–8 October or 09:00–12:30), no arrows in headings, and no placeholder cards. While something is not
+known yet, say so in one sentence.
 
 ## Files
 
@@ -39,14 +44,37 @@ After changing `main.css`, `main.js` or `site.js`, raise the `?v=` number on the
   `photo`.
 - Committees: fill `organisingCommittee` and `scientificCommittee` with `{ name, affiliation }`.
 - Programme: one object per day; an item can have `where` or a `rooms` list.
-- ConfTool and e-mail: `event.conftool` and `event.email` feed every button and address on the page.
+- ConfTool and e-mail: `event.conftool` feeds every ConfTool button. `event.emails` holds the four addresses;
+  a link written as `<a data-email="sponsorship" href="#"></a>` is filled with that address.
+
+## E-mail
+
+Mail for georabat2027.com is hosted on Zoho Mail (free plan, EU data centre). DNS is on Cloudflare.
+
+| Address | Used for | Shown in |
+|---------|----------|----------|
+| contact@georabat2027.com | General questions (the mailbox) | Contact, footer |
+| program@georabat2027.com | Papers, ConfTool, workshops (alias) | Instructions for authors, Contact |
+| registration@georabat2027.com | Registration, payment, invitation letters (alias) | Visa, Payment, Contact |
+| sponsorship@georabat2027.com | Sponsors and exhibitors (alias) | Become a sponsor, Contact |
+
+DNS records at Cloudflare, all "DNS only": MX `mx.zoho.eu` (10), `mx2.zoho.eu` (20), `mx3.zoho.eu` (50);
+TXT `v=spf1 include:zohomail.eu ~all`; TXT `zmail._domainkey` (DKIM key from the Zoho admin console);
+TXT `_dmarc` `v=DMARC1; p=none; rua=mailto:contact@georabat2027.com`; and the Zoho verification TXT.
+Keep Cloudflare Email Routing switched off, since it replaces the MX records.
+
+In Zoho there are two users: the super administrator, with a personal mailbox, and the shared committee
+mailbox "GeoRABAT 2027 Organising Committee", whose mailbox address is contact@ and which carries program@,
+registration@ and sponsorship@ as aliases. Committee members sign in to that mailbox at mail.zoho.eu.
 
 ## Provisional values
 
-Deadlines, fees and sponsorship prices were seeded from the Sofia 2026 edition shifted by one year. The page
-states this once above each table. The ConfTool address and the contact e-mail are placeholders. Hotel
-distances are approximate. The About text says this is the first time the series comes to Africa; confirm
-this before publishing.
+Deadlines were seeded from the Sofia 2026 edition shifted by one year and are marked TBC. Registration fees
+are not published yet. The ConfTool address is a placeholder. Hotel distances are approximate.
+
+Final: the sponsorship packages, prices and benefits come from the sponsorship dossier of 29 November 2026
+(in French). "First joint edition in Africa" is the dossier's wording. The dossier itself and the tailored
+proposals for individual partners are not published; the dossier is sent on request.
 
 ## Photo credits (Wikimedia Commons)
 
