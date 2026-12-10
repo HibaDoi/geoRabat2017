@@ -66,7 +66,11 @@ window.SITE = {
       "Indoor modelling, indoor and multimodal navigation",
       "Underground, utilities and infrastructure modelling",
       "3D cadastre, land administration and legal 3D objects",
-      "Applications: urban planning, energy, noise, flood and disaster management, facility management, cultural heritage"
+      "3D/4D modelling for agriculture, irrigation and water resource management",
+      "Rural cadastre and agricultural land administration",
+      "Urban digital twins for urban planning, zoning and building regulation control",
+      "3D urban morphology and spatial indicators for urban planning",
+      "Applications: urban planning, agriculture, water, energy, noise, flood and disaster management, facility management, cultural heritage"
     ],
     sdsc: [
       "GIS, urban informatics and ICT for smart cities",
@@ -84,7 +88,9 @@ window.SITE = {
       "Circular economy and sustainable urban development",
       "Smart transportation, autonomous systems and smart logistics",
       "Spatio-temporal analysis and urban modelling",
-      "Urban health, wellbeing and the 15-minute city"
+      "Urban health, wellbeing and the 15-minute city",
+      "Water, solar energy and climate adaptation in cities: scarcity, urban heat and urban growth monitoring",
+      "Data governance, participatory digital twins and smart city solutions in data-scarce environments"
     ]
   },
 
@@ -95,17 +101,38 @@ window.SITE = {
     { role: "SDSC Co-Chair", name: "To be announced", affiliation: "Urban Data Management Society (UDMS)", photo: "" }
   ],
   organisingCommittee: [
-    // { name: "Full Name", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Rafika Hajji", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Imane Meliana", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Nabil El Barhoumi", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Houda Harmouche", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Salma El Kachtouli", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Ayman El Jabari", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Hafsa Mesbah", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Yassir Amdini", affiliation: "IAV Hassan II, Morocco" },
+    { name: "Imane Jeddoub", affiliation: "University of Liège, Belgium" },
+    { name: "Hiba Doi", affiliation: "TU Delft, Netherlands" },
+    { name: "Chaimaa Delasse", affiliation: "Nantes, France" },
+    { name: "Khaoula Kanna", affiliation: "TUM, Germany" },
+    { name: "Sara Tetou", affiliation: "SIGMATOP, Morocco" },
+    { name: "Badr Ouzougarh", affiliation: "Hamburg, Germany" },
+    { name: "Anass Yarroudh", affiliation: "GIM, Belgium" },
+    { name: "Mehdi Kanna", affiliation: "Hamburg, Germany" }
   ],
   scientificCommittee: [
-    // { name: "Full Name", affiliation: "Institution, Country" },
+    { name: "Soheil Sabri", affiliation: "University of Central Florida, USA" },
+    { name: "Mohamed Essaaidi", affiliation: "ENSIAS, Mohammed V University, Morocco" },
+    { name: "Imane Jeddoub", affiliation: "University of Liège, Belgium" },
+    { name: "Khalid Zine-Dine", affiliation: "Faculty of Sciences Rabat, Morocco" },
+    { name: "Tania Landes", affiliation: "INSA Strasbourg, France" },
+    { name: "Abderrazzaq Kharroubi", affiliation: "University of Liège, Belgium" },
+    { name: "Hélène Macher", affiliation: "INSA Strasbourg, France" }
   ],
 
   /* ---------- Keynotes & workshops ---------- */
   keynotes: [
-    { name: "To be announced", affiliation: "", talk: "Keynote speakers will be announced in 2027", photo: "" },
-    { name: "To be announced", affiliation: "", talk: "", photo: "" },
-    { name: "To be announced", affiliation: "", talk: "", photo: "" }
+    { name: "Prof. Soheil Sabri", affiliation: "Director of the Urban Digital Twin Lab at SMST, University of Central Florida, USA", talk: "", photo: "assets/img/speakers/soheil-sabri.jpg" },
+    { name: "Prof. Youness Dehbi", affiliation: "Professor of Computational Methods, Head of the Computational Methods Lab (CML), HafenCity University Hamburg, Germany", talk: "", photo: "assets/img/speakers/youness-dehbi.jpg" },
+    { name: "Prof. Mohamed Essaaidi", affiliation: "Professor at ENSIAS, Mohammed V University in Rabat, Morocco", talk: "", photo: "assets/img/speakers/mohamed-essaaidi.jpg" }
   ],
   workshops: [
     {
@@ -163,8 +190,7 @@ window.SITE = {
       day: "Day 5", date: "Fri 8 Oct", label: "SDSC & closing",
       items: [
         { time: "09:00–10:30", title: "Parallel sessions: Citizen participation & open data; Resilience & disaster management", where: "Rooms A & B" },
-        { time: "11:00–12:00", title: "Best paper awards & closing ceremony", where: "Main auditorium" },
-        { time: "14:00–18:00", title: "Technical tour: Kasbah of the Udayas, Chellah and the Bouregreg valley", where: "Departure from IAV Hassan II" }
+        { time: "11:00–12:00", title: "Best paper awards & closing ceremony", where: "Main auditorium" }
       ]
     }
   ],
@@ -223,8 +249,6 @@ window.SITE = {
       { label: "Professional presentation",               values: ["", "", "Yes", "Yes"] },
       { label: "Workshop proposal",                       values: ["", "", "", "Yes"] }
     ],
-    // What each full registration offered to a sponsor covers
-    includes: ["all sessions", "coffee breaks", "lunches", "the gala dinner", "the official social programme"],
     // Moments that can be sponsored on their own, outside the four packages
     highlights: ["the gala dinner", "the coffee breaks", "the demonstration spaces", "the welcome desk"],
     contactName: "Prof. Rafika Hajji"
@@ -245,13 +269,44 @@ window.SITE = {
     { name: "Geomatics (MDPI)", note: "special issue to be confirmed", url: "https://www.mdpi.com/journal/geomatics" }
   ],
 
-  /* ---------- Past editions (footer) ---------- */
+  /* ---------- Past editions (Previous editions table and footer) ----------
+     label is "City, Country: conferences". Every proceedings link was opened and checked on 10 December 2026. */
   pastEditions: [
-    { year: 2026, label: "Sofia, Bulgaria: 21st 3D GeoInfo, 10th SDSC and 14th LADM/3D LA", url: "https://conference.gate-ai.eu/GeoSofia2026/" },
-    { year: 2025, label: "Kashiwa, Japan: 20th 3D GeoInfo and 9th SDSC", url: "https://www.csis.u-tokyo.ac.jp/3d_geoinfo_sdsc_2025/overview.html" },
-    { year: 2024, label: "Vigo, Spain: 19th 3D GeoInfo (with EG-ICE)", url: "https://3dgeoinfoeg-ice.webs.uvigo.es/" },
-    { year: 2024, label: "Athens, Greece: 8th SDSC", url: "https://tudelft3d.github.io/sdsc2024/" },
-    { year: 2023, label: "Munich, Germany: 18th 3D GeoInfo", url: "https://www.3dgeoinfo.org/3dgeoinfo/" },
-    { year: 2022, label: "Sydney, Australia: 17th 3D GeoInfo and 7th SDSC", url: "https://www.sdsc3dgeoinfo.unsw.edu.au/" }
+    { year: 2026, label: "Sofia, Bulgaria: 21st 3D GeoInfo, 10th SDSC and 14th LADM/3D LA", url: "https://conference.gate-ai.eu/GeoSofia2026/",
+      proceedings: [
+        { label: "3D GeoInfo, ISPRS Annals XII-4/W1-2026", url: "https://isprs-annals.copernicus.org/articles/XII-4-W1-2026/" },
+        { label: "3D GeoInfo, ISPRS Archives L-4/W2-2026", url: "https://isprs-archives.copernicus.org/articles/L-4-W2-2026/" },
+        { label: "SDSC, ISPRS Annals XII-4/W2-2026", url: "https://isprs-annals.copernicus.org/articles/XII-4-W2-2026/" },
+        { label: "SDSC, ISPRS Archives L-4/W3-2026", url: "https://isprs-archives.copernicus.org/articles/L-4-W3-2026/" }
+      ] },
+    { year: 2025, label: "Kashiwa, Japan: 20th 3D GeoInfo and 9th SDSC", url: "https://www.csis.u-tokyo.ac.jp/3d_geoinfo_sdsc_2025/overview.html",
+      proceedings: [
+        { label: "3D GeoInfo, ISPRS Annals X-4/W6-2025", url: "https://isprs-annals.copernicus.org/articles/X-4-W6-2025/" },
+        { label: "3D GeoInfo, ISPRS Archives XLVIII-4/W15-2025", url: "https://isprs-archives.copernicus.org/articles/XLVIII-4-W15-2025/" },
+        { label: "SDSC, ISPRS Annals X-4/W7-2025", url: "https://isprs-annals.copernicus.org/articles/X-4-W7-2025/" },
+        { label: "SDSC, ISPRS Archives XLVIII-4/W16-2025", url: "https://isprs-archives.copernicus.org/articles/XLVIII-4-W16-2025/" }
+      ] },
+    // The Vigo site is offline; the link goes to its archived copy at the Internet Archive
+    { year: 2024, label: "Vigo, Spain: 19th 3D GeoInfo (with EG-ICE)", url: "https://web.archive.org/web/20250815010740/https://3dgeoinfoeg-ice.webs.uvigo.es/",
+      proceedings: [
+        { label: "ISPRS Annals X-4/W5-2024", url: "https://isprs-annals.copernicus.org/articles/X-4-W5-2024/" },
+        { label: "ISPRS Archives XLVIII-4/W11-2024", url: "https://isprs-archives.copernicus.org/articles/XLVIII-4-W11-2024/" }
+      ] },
+    { year: 2024, label: "Athens, Greece: 8th SDSC", url: "https://tudelft3d.github.io/sdsc2024/",
+      proceedings: [
+        { label: "ISPRS Annals X-4/W4-2024", url: "https://isprs-annals.copernicus.org/articles/X-4-W4-2024/" },
+        { label: "ISPRS Archives XLVIII-4/W10-2024", url: "https://isprs-archives.copernicus.org/articles/XLVIII-4-W10-2024/" }
+      ] },
+    { year: 2023, label: "Munich, Germany: 18th 3D GeoInfo", url: "https://www.3dgeoinfo.org/3dgeoinfo/",
+      proceedings: [
+        { label: "Springer, Recent Advances in 3D Geoinformation Science", url: "https://link.springer.com/book/10.1007/978-3-031-43699-4" }
+      ] },
+    { year: 2022, label: "Sydney, Australia: 17th 3D GeoInfo and 7th SDSC", url: "https://www.sdsc3dgeoinfo.unsw.edu.au/",
+      proceedings: [
+        { label: "3D GeoInfo, ISPRS Annals X-4/W2-2022", url: "https://isprs-annals.copernicus.org/articles/X-4-W2-2022/" },
+        { label: "3D GeoInfo, ISPRS Archives XLVIII-4/W4-2022", url: "https://isprs-archives.copernicus.org/articles/XLVIII-4-W4-2022/" },
+        { label: "SDSC, ISPRS Annals X-4/W3-2022", url: "https://isprs-annals.copernicus.org/articles/X-4-W3-2022/" },
+        { label: "SDSC, ISPRS Archives XLVIII-4/W5-2022", url: "https://isprs-archives.copernicus.org/articles/XLVIII-4-W5-2022/" }
+      ] }
   ]
 };

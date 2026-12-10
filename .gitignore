@@ -3,6 +3,7 @@ versions/
 logo-options/
 assets/img/logo-concepts/
 *.zip
+*.docx
 QR-*.png
 QR-*.svg
 georabat2027-dns.txt

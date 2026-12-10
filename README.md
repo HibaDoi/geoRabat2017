@@ -6,7 +6,9 @@ Smart Data and Smart Cities Conference (SDSC), Rabat, Morocco, 4–8 October 202
 ## Design
 
 This is version 1, "Kasbah blue": a full-width Rabat photo hero with a centred title and 21 sections
-modelled on GeoSofia 2026. Section headings are left-aligned, cards have a hairline border and no shadow,
+modelled on GeoSofia 2026. The page opens with About, Previous editions and the Call for papers block
+(Call for papers, Important dates, Topics, How to submit), then Committees, Programme, Information,
+Partners, Registration and Contact. Section headings are left-aligned, cards have a hairline border and no shadow,
 and buttons have small square corners. Colours are Kasbah blue, terracotta and gold; type is Raleway and
 Roboto. Other design versions are kept locally in `versions/` and are not published.
 
@@ -24,6 +26,7 @@ known yet, say so in one sentence.
 | `assets/js/main.js` | Fills the page from `site.js`, day tabs and header behaviour. |
 | `assets/img/logo.svg`, `logo-dark.svg` | Official logo for pale and dark backgrounds. The lettering is converted to outlines, so no font is needed. |
 | `assets/img/favicon.svg` | The mark alone, for the browser tab. |
+| `assets/img/speakers/` | Portraits of the keynote speakers, one square JPEG each, named `first-last.jpg`. |
 | `assets/img/hero-bg.jpg` | Venue photo shown in the Rabat sheet. Alternates: `hero-alt-*.jpg`. |
 | `assets/vendor/` | Bootstrap 5.3.3, served locally. |
 
@@ -39,10 +42,16 @@ items separated by commas.
 After changing `main.css`, `main.js` or `site.js`, raise the `?v=` number on their links in `index.html`
 (for example `?v=1.1` to `?v=1.2`) so visitors' browsers fetch the new file instead of a cached copy.
 
-- Chairs and keynotes: while every name is "To be announced" (or the keynote list is empty), the page
+- Chairs and keynotes: while every name is "To be announced" (or the list is empty), the page
   shows one sentence instead of empty cards. Add real names and they appear as a list, with an optional
-  `photo`.
-- Committees: fill `organisingCommittee` and `scientificCommittee` with `{ name, affiliation }`.
+  `photo`. The three keynote speakers were confirmed by Prof. Rafika Hajji in December 2026; `talk` is
+  empty until the titles are known.
+- Committees: fill `organisingCommittee` and `scientificCommittee` with `{ name, affiliation }`. A draft
+  scientific committee based on the Sofia 2026 list is kept locally in `versions/scientific-committee-draft.md`
+  and is published only after the general chair approves the names.
+- Previous editions: each entry of `pastEditions` has `year`, `label` ("City, Country: conferences"), `url`
+  and a `proceedings` list of `{ label, url }`. It feeds both the Previous editions table and the footer.
+  Use `proceedingsNote` for a sentence when there is no link yet.
 - Programme: one object per day; an item can have `where` or a `rooms` list.
 - ConfTool and e-mail: `event.conftool` feeds every ConfTool button. `event.emails` holds the four addresses;
   a link written as `<a data-email="sponsorship" href="#"></a>` is filled with that address.
@@ -54,7 +63,7 @@ Mail for georabat2027.com is hosted on Zoho Mail (free plan, EU data centre). DN
 | Address | Used for | Shown in |
 |---------|----------|----------|
 | contact@georabat2027.com | General questions (the mailbox) | Contact, footer |
-| program@georabat2027.com | Papers, ConfTool, workshops (alias) | Instructions for authors, Contact |
+| program@georabat2027.com | Papers, ConfTool, workshops (alias) | How to submit, Contact |
 | registration@georabat2027.com | Registration, payment, invitation letters (alias) | Visa, Payment, Contact |
 | sponsorship@georabat2027.com | Sponsors and exhibitors (alias) | Become a sponsor, Contact |
 
@@ -73,7 +82,7 @@ Deadlines were seeded from the Sofia 2026 edition shifted by one year and are ma
 are not published yet. The ConfTool address is a placeholder. Hotel distances are approximate.
 
 Final: the sponsorship packages, prices and benefits come from the sponsorship dossier of 29 November 2026
-(in French). "First joint edition in Africa" is the dossier's wording. The dossier itself and the tailored
+(in French). The dossier itself and the tailored
 proposals for individual partners are not published; the dossier is sent on request.
 
 ## Photo credits (Wikimedia Commons)

@@ -135,7 +135,6 @@
       <ul class="plain-list">${SP.benefits.filter((b) => b.values[i]).map((b) =>
         `<li>${esc(b.label)}${b.values[i] === "Yes" ? "" : b.values[i].startsWith("Yes, ") ? `, ${esc(b.values[i].slice(5))}` : `: ${esc(b.values[i])}`}</li>`).join("")}</ul>
     </div>`).join(""));
-  setText("#sp-includes", joinList(SP.includes || []));
   setText("#sp-highlights", joinList(SP.highlights || []));
   setText("#sp-contact-name", SP.contactName || "");
 
@@ -151,6 +150,16 @@
     `<li><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.name)}</a>${j.note ? `<span class="text-muted">, ${esc(j.note)}</span>` : ""}</li>`).join(""));
 
   /* ---------- Past editions ---------- */
+  // Table in the "Previous editions" section. A label "City, Country: conferences" is split at the colon.
+  const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  setHTML("#editions-body", (S.pastEditions || []).map((p) => {
+    const cut = p.label.indexOf(": ");
+    const place = cut < 0 ? p.label : p.label.slice(0, cut);
+    const confs = cut < 0 ? "" : p.label.slice(cut + 2);
+    const procs = (p.proceedings || []).map((x) => ext(x.url, x.label)).join("<br>");
+    return `<tr><td class="date">${esc(p.year)}</td><td>${esc(place)}</td><td>${esc(confs)}</td>
+        <td>${p.url ? ext(p.url, "Website") : ""}</td><td>${procs || esc(p.proceedingsNote || "")}</td></tr>`;
+  }).join(""));
   setHTML("#past-editions", (S.pastEditions || []).map((p) =>
     `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="yr">${esc(p.year)}</span>${esc(p.label)}</a></li>`).join(""));
 
