@@ -1,561 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add("js")</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3D GeoInfo | SDSC 2027, Rabat</title>
+  <title>GeoRabat 2027: 3D GeoInfo and SDSC, Rabat</title>
   <meta name="description" content="The 22nd International 3D GeoInfo Conference and the 11th International Smart Data and Smart Cities Conference (SDSC) take place together in Rabat, Morocco, on 4–8 October 2027, hosted by IAV Hassan II.">
-  <meta name="keywords" content="3D GeoInfo, Smart Data and Smart Cities, SDSC, ISPRS, UDMS, Rabat, Morocco, digital twins, 3D city models, smart cities">
-  <meta property="og:title" content="3D GeoInfo | SDSC 2027, Rabat, Morocco">
-  <meta property="og:description" content="22nd International 3D GeoInfo Conference and 11th International Smart Data and Smart Cities Conference, Rabat, 4–8 October 2027.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-
+  <meta property="og:title" content="GeoRabat 2027: 3D GeoInfo and SDSC, Rabat"><meta property="og:description" content="The 22nd International 3D GeoInfo Conference and the 11th International Smart Data and Smart Cities Conference (SDSC) take place together in Rabat, Morocco, on 4–8 October 2027, hosted by IAV Hassan II."><meta property="og:type" content="website">
+  <meta property="og:image" content="https://georabat2027.com/assets/img/og-image.png"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=1.4" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>(function(){var p={callforpapers:"call-for-papers",deadlines:"call-for-papers",topics:"call-for-papers",authors:"call-for-papers",committees:"committees",chairs:"committees",organisingcommittee:"committees",scientificcommittee:"committees",speakers:"programme",workshops:"programme",schedule:"programme",venue:"venue",hotels:"venue",travel:"venue",visa:"venue",supporters:"sponsors",sponsors:"sponsors",besponsor:"sponsors",registration:"registration",payment:"registration",contact:"contact"},h=location.hash.slice(1);if(p[h])location.replace(p[h]+".html#"+h)})()</script>
+  <link href="assets/css/main.css?v=2.0" rel="stylesheet">
 </head>
-<body data-bs-spy="scroll" data-bs-target="#navmenu" data-bs-offset="100" tabindex="0">
-
-<!-- ===================== HEADER ===================== -->
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <nav class="navbar navbar-expand-xl">
-    <div class="container">
-      <a class="navbar-brand" href="#hero" aria-label="3D GeoInfo | SDSC 2027 Rabat, home">
-        <!-- Official logo (concept C), dark version, inline so it uses the Raleway web font. Files: assets/img/logo.svg, logo-dark.svg -->
-        <svg class="site-logo" viewBox="15 0 470 140" aria-hidden="true"><g transform="translate(10,10)">
-            <path d="M33.6 118 V83 A42 42 0 1 1 106.4 83 V118" fill="none" stroke="#d4a017" stroke-width="6" stroke-linecap="round"/>
-            <g fill="none" stroke="#9dc0e3" stroke-width="2.2"><circle cx="70" cy="66" r="27"/><ellipse cx="70" cy="66" rx="12" ry="27"/><line x1="43" y1="66" x2="97" y2="66"/><path d="M46.5 52 Q70 44 93.5 52"/><path d="M46.5 80 Q70 88 93.5 80"/></g>
-            <g fill="#b5532a"><circle cx="86" cy="46" r="3.2"/><circle cx="94" cy="58" r="2.6"/><circle cx="80" cy="38" r="2.2"/><circle cx="98" cy="46" r="1.8"/><circle cx="90" cy="34" r="1.6"/><circle cx="75" cy="30" r="1.4"/></g>
-            <rect x="24" y="116" width="92" height="3" rx="1.5" fill="#9dc0e3"/>
-          </g>
-          <text x="150" y="66" font-family="Raleway, Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#ffffff">3D GeoInfo<tspan fill="#d4a017"> | </tspan><tspan fill="#b5532a">SDSC</tspan></text>
-          <text x="152" y="100" font-family="Raleway, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#ffffff" opacity=".75">RABAT<tspan dx="16">MOROCCO</tspan><tspan dx="16">2027</tspan></text></svg>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navmenu">
-        <ul class="navbar-nav ms-auto align-items-xl-center">
-          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#about" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#about">About GeoRabat 2027</a></li>
-              <li><a class="dropdown-item" href="#editions">Previous editions</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#callforpapers" role="button" data-bs-toggle="dropdown" aria-expanded="false">Call for papers</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#callforpapers">Call for papers</a></li>
-              <li><a class="dropdown-item" href="#deadlines">Important dates</a></li>
-              <li><a class="dropdown-item" href="#topics">Topics</a></li>
-              <li><a class="dropdown-item" href="#authors">How to submit</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#chairs" role="button" data-bs-toggle="dropdown" aria-expanded="false">Committees</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#chairs">Chairs</a></li>
-              <li><a class="dropdown-item" href="#organisingcommittee">Organising committee</a></li>
-              <li><a class="dropdown-item" href="#scientificcommittee">Scientific committee</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#schedule" role="button" data-bs-toggle="dropdown" aria-expanded="false">Programme</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#schedule">Programme</a></li>
-              <li><a class="dropdown-item" href="#speakers">Keynotes</a></li>
-              <li><a class="dropdown-item" href="#workshops">Workshops</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#venue" role="button" data-bs-toggle="dropdown" aria-expanded="false">Information</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#venue">Venue</a></li>
-              <li><a class="dropdown-item" href="#hotels">Accommodation</a></li>
-              <li><a class="dropdown-item" href="#travel">Travel</a></li>
-              <li><a class="dropdown-item" href="#visa">Visa</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#supporters" role="button" data-bs-toggle="dropdown" aria-expanded="false">Partners</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#supporters">Supporting organisations</a></li>
-              <li><a class="dropdown-item" href="#sponsors">Sponsors</a></li>
-              <li><a class="dropdown-item" href="#besponsor">Become a sponsor</a></li>
-            </ul>
-          </li>
-          <li class="nav-item ms-xl-2 mt-2 mt-xl-0"><a class="btn btn-register" href="#registration">Register</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <div class="wrap masthead">
+    <a class="brand" href="index.html"><img src="assets/img/logo-400.png" srcset="assets/img/logo-400.webp 1x, assets/img/logo-800.webp 2x" width="154" height="84" alt="GeoRabat 2027, home"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="nav-home"><a data-nav="home" href="index.html">Home</a></li>
+        <li><a data-nav="cfp" href="call-for-papers.html">Call for papers</a></li>
+        <li><a data-nav="programme" href="programme.html">Programme</a></li>
+        <li><a data-nav="committees" href="committees.html">Committees</a></li>
+        <li><a data-nav="venue" href="venue.html">Venue</a></li>
+        <li><a data-nav="sponsors" href="sponsors.html">Sponsors</a></li>
+        <li><a data-nav="contact" href="contact.html">Contact</a></li>
+        <li><a data-nav="registration" href="registration.html">Registration</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-
-<main>
-
-<!-- ===================== HERO ===================== -->
-<section id="hero" class="hero">
-  <div class="container">
-    <div class="kicker">22nd 3D GeoInfo and 11th SDSC</div>
-    <h1 data-event="shortTitle">3D GeoInfo | SDSC 2027</h1>
-    <p class="subtitle" data-event="title">22nd International 3D GeoInfo Conference &amp; 11th International Smart Data and Smart Cities Conference</p>
-    <p class="facts"><span data-event="dates">4–8 October 2027</span><span data-event="city">Rabat, Morocco</span><span data-event="hostShort">IAV Hassan II</span></p>
-    <div>
-      <a class="btn btn-primary btn-lg" href="#registration">Register</a>
-      <a class="btn btn-outline-light btn-lg" href="#callforpapers">Call for papers</a>
-    </div>
-  </div>
-  <div class="photo-credit">Photo: Mausoleum of Mohammed V and Mohammed VI Tower, Rabat. <a href="https://commons.wikimedia.org/wiki/File:Rabat,_old_and_new_(Mausoleum_of_Mohammed_V_and_new_Mohammed_VI_Tower_behind;_%D8%B6%D8%B1%D9%8A%D8%AD_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3).jpg" target="_blank" rel="noopener">Petar Milošević, CC BY-SA 4.0</a></div>
-</section>
-
-<!-- ===================== ABOUT ===================== -->
-<section id="about" class="section">
-  <div class="container">
-    <div class="section-title">
-      <h2>About GeoRabat 2027</h2>
-    </div>
-    <div class="row"><div class="col-lg-10">
-      <p>GeoRabat 2027 brings together the 22nd International 3D GeoInfo Conference and the 11th International Smart Data and Smart Cities (SDSC) Conference, hosted by the Institut Agronomique et Vétérinaire Hassan II in Rabat, Morocco.</p>
-      <p class="mb-4">The joint event provides an international forum for researchers, professionals, industry representatives and public authorities to exchange knowledge, present recent scientific developments and discuss emerging challenges in geoinformation science, urban data management and smart cities.</p>
-    </div></div>
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <div class="card-soft"><div class="card-body">
-          <h3 class="h4">22nd International 3D GeoInfo Conference</h3>
-          <p class="mb-0">The 3D GeoInfo Conference is an established international scientific conference that brings together researchers and practitioners from academia, industry and public institutions to discuss advances in 3D geoinformation science and technology. It covers various aspects of 3D geoinformation, including data acquisition, modelling, management, integration, analysis, visualisation, interoperability and applications.</p>
-        </div></div>
-      </div>
-      <div class="col-lg-6">
-        <div class="card-soft accent"><div class="card-body">
-          <h3 class="h4">11th International Smart Data and Smart Cities Conference (SDSC)</h3>
-          <p class="mb-0">The Smart Data and Smart Cities Conference is an international scientific conference of the Urban Data Management Society (UDMS). It provides a multidisciplinary platform for exchanging research and practical experiences related to urban data management, spatial information science, data analytics and emerging technologies supporting sustainable urban development and informed decision-making.</p>
-        </div></div>
+<main id="main">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0,1 L0,0.40 C0,0.31 0.09,0.27 0.16,0.24 C0.31,0.17 0.44,0.10 0.5,0 C0.56,0.10 0.69,0.17 0.84,0.24 C0.91,0.27 1,0.31 1,0.40 L1,1 Z"/></clipPath></defs></svg>
+  <section id="hero" class="wrap hero">
+    <div class="hero-text">
+      <p class="label">22nd 3D GeoInfo and 11th SDSC</p>
+      <h1>GeoRabat 2027</h1>
+      <p class="lede" data-event="title">22nd International 3D GeoInfo Conference and 11th International Smart Data and Smart Cities Conference</p>
+      <dl class="facts">
+        <div><dt>Dates</dt><dd data-event="dates">4–8 October 2027</dd></div>
+        <div><dt>Place</dt><dd data-event="city">Rabat, Morocco</dd></div>
+        <div><dt>Host</dt><dd data-event="hostShort">IAV Hassan II</dd></div>
+        <div><dt>Papers due</dt><dd id="next-deadline">9 April 2027</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-primary" href="call-for-papers.html">Call for papers</a>
+        <a class="text-link" href="registration.html">Registration</a>
       </div>
     </div>
-    <div class="row"><div class="col-lg-10">
-      <p class="mt-4 mb-0">Building on the success of previous editions, GeoRabat 2027 aims to strengthen international scientific collaboration and foster knowledge exchange between academia, industry and public institutions, while providing greater visibility to geospatial research and innovation in Morocco and Africa.</p>
-    </div></div>
-  </div>
-</section>
-
-<!-- ===================== PREVIOUS EDITIONS ===================== -->
-<section id="editions" class="section sand">
-  <div class="container">
-    <div class="section-title"><h2>Previous editions</h2><p>The 3D GeoInfo conference series started in 2006 and Smart Data and Smart Cities in 2016. The websites and proceedings of recent editions are linked below.</p></div>
-    <div class="table-wrap"><table class="table table-clean">
-      <thead><tr><th>Year</th><th>Place</th><th>Conferences</th><th>Website</th><th>Proceedings</th></tr></thead>
-      <tbody id="editions-body"></tbody>
-    </table></div>
-  </div>
-</section>
-
-<!-- ===================== CALL FOR PAPERS ===================== -->
-<section id="callforpapers" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Call for papers</h2><p>Researchers and practitioners are invited to submit their work to the 3D GeoInfo track or to the Smart Data and Smart Cities track. All submissions are made through ConfTool.</p></div>
-    <h3 class="h5 mb-3">Submission types</h3>
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <div class="card-soft"><div class="card-body">
-          <h3 class="h5">Full papers (ISPRS Annals)</h3>
-          <p class="mb-0">Original research papers of <strong>6 to 8 pages</strong> in the ISPRS template. Accepted papers are published in the ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences.</p>
-        </div></div>
-      </div>
-      <div class="col-lg-4">
-        <div class="card-soft accent"><div class="card-body">
-          <h3 class="h5">Extended abstracts (ISPRS Archives)</h3>
-          <p class="mb-0">Extended abstracts of <strong>2 pages (800–1000 words)</strong>. Authors of accepted abstracts submit a full paper of 6 to 8 pages for publication in the ISPRS Archives.</p>
-        </div></div>
-      </div>
-      <div class="col-lg-4">
-        <div class="card-soft"><div class="card-body">
-          <h3 class="h5">Applied and industry session</h3>
-          <p class="mb-0">Extended abstracts on city projects, practical applications and industry solutions, judged on what was built and used rather than on research novelty. Presentation only, or optional publication in the Archives.</p>
-        </div></div>
+    <figure class="hero-figure">
+      <img class="hero-photo" src="assets/img/hero-bg.jpg" alt="Mausoleum of Mohammed V and the Mohammed VI Tower, Rabat">
+      <figcaption class="credit">Photo: Mausoleum of Mohammed V and Mohammed VI Tower, Rabat. <a href="https://commons.wikimedia.org/wiki/File:Rabat,_old_and_new_(Mausoleum_of_Mohammed_V_and_new_Mohammed_VI_Tower_behind;_%D8%B6%D8%B1%D9%8A%D8%AD_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3).jpg" target="_blank" rel="noopener">Petar Milošević, CC BY-SA 4.0</a></figcaption>
+    </figure>
+  </section>
+  <section id="about" class="section">
+    <div class="wrap split">
+      <header class="split-head"><h2>About GeoRabat 2027</h2></header>
+      <div class="split-body">
+        <div class="prose">
+          <p>GeoRabat 2027 brings together the 22nd International 3D GeoInfo Conference and the 11th International Smart Data and Smart Cities (SDSC) Conference, hosted by the Institut Agronomique et Vétérinaire Hassan II in Rabat, Morocco.</p>
+          <p>The joint event provides an international forum for researchers, professionals, industry representatives and public authorities to exchange knowledge, present recent scientific developments and discuss emerging challenges in geoinformation science, urban data management and smart cities.</p>
+        </div>
+        <div class="cols-2 ruled">
+          <div>
+            <h3>22nd International 3D GeoInfo Conference</h3>
+            <p>The 3D GeoInfo Conference is an established international scientific conference that brings together researchers and practitioners from academia, industry and public institutions to discuss advances in 3D geoinformation science and technology. It covers various aspects of 3D geoinformation, including data acquisition, modelling, management, integration, analysis, visualisation, interoperability and applications.</p>
+          </div>
+          <div>
+            <h3>11th International Smart Data and Smart Cities Conference (SDSC)</h3>
+            <p>The Smart Data and Smart Cities Conference is an international scientific conference of the Urban Data Management Society (UDMS). It provides a multidisciplinary platform for exchanging research and practical experiences related to urban data management, spatial information science, data analytics and emerging technologies supporting sustainable urban development and informed decision-making.</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>Building on the success of previous editions, GeoRabat 2027 aims to strengthen international scientific collaboration and foster knowledge exchange between academia, industry and public institutions, while providing greater visibility to geospatial research and innovation in Morocco and Africa.</p>
+        </div>
       </div>
     </div>
-    <div class="row g-4 mt-1">
-      <div class="col-lg-4">
-        <h3 class="h5">Review process</h3>
-        <p class="mb-0">Full papers and extended abstracts undergo <strong>double-blind peer review</strong> by at least two reviewers from the scientific committee. Manuscripts must be fully anonymised at submission. After acceptance, authors upload the camera-ready, non-anonymised version.</p>
-      </div>
-      <div class="col-lg-4">
-        <h3 class="h5">Publication</h3>
-        <p class="mb-0">Full papers appear in the <strong>ISPRS Annals</strong> and papers from accepted extended abstracts in the <strong>ISPRS Archives</strong>. Both series are indexed in Scopus, Web of Science (Conference Proceedings Citation Index), Ei Compendex and DOAJ. At least one author must register for the paper to be published.</p>
-      </div>
-      <div class="col-lg-4">
-        <h3 class="h5">Dates and topics</h3>
-        <p>Submission, notification and camera-ready deadlines are listed under <a href="#deadlines">Important dates</a>, and the themes of both tracks under <a href="#topics">Topics</a>.</p>
-        <a class="btn btn-primary" href="#authors">How to submit</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="deadlines" class="section blue">
-  <div class="container">
-    <div class="section-title"><h2>Important dates</h2><p>Dates marked <span class="badge-tbc">TBC</span> are provisional.</p></div>
-    <div class="row"><div class="col-lg-8">
-      <div class="table-wrap"><table class="table table-clean">
-        <thead><tr><th>Milestone</th><th>Date</th></tr></thead>
-        <tbody id="deadlines-body"></tbody>
-      </table></div>
-    </div></div>
-  </div>
-</section>
-
-<section id="topics" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Topics</h2><p>Papers on the themes below are welcome. The lists are a guide, not a limit.</p></div>
-    <div class="row g-4">
-      <div class="col-lg-12">
-        <div class="card-soft"><div class="card-body">
-          <h3 class="h5">Both tracks</h3>
-          <div id="topics-common"></div>
-        </div></div>
-      </div>
-      <div class="col-lg-6">
-        <div class="card-soft"><div class="card-body">
-          <h3 class="h5">3D GeoInfo</h3>
-          <div id="topics-geoinfo"></div>
-        </div></div>
-      </div>
-      <div class="col-lg-6">
-        <div class="card-soft accent"><div class="card-body">
-          <h3 class="h5">Smart Data and Smart Cities</h3>
-          <div id="topics-sdsc"></div>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="authors" class="section sand">
-  <div class="container">
-    <div class="section-title"><h2>How to submit</h2></div>
-    <div class="row g-4">
-      <div class="col-lg-8">
-        <div class="card-soft"><div class="card-body">
-          <h3 class="h5">Steps</h3>
-          <ol class="mb-3">
-            <li>Prepare your manuscript with the official <a href="https://www.isprs.org/documents/orangebook/app5.aspx" target="_blank" rel="noopener">ISPRS guidelines and templates</a> (Word or LaTeX).</li>
-            <li>Remove all author-identifying information for the review version.</li>
-            <li>Submit through <a data-href="conftool" href="#" target="_blank" rel="noopener">ConfTool</a>, selecting the track (3D GeoInfo or SDSC) and the submission type.</li>
-            <li>After acceptance, upload the camera-ready, non-anonymised version and complete the Copernicus publishing agreement.</li>
-            <li>At least one author must register by the author registration deadline for the paper to be included in the proceedings and programme.</li>
-          </ol>
-          <p class="mb-0 text-muted small">Authors of selected papers will be invited to submit extended versions to partner journals (see Sponsors). Questions about submissions: <a data-email="program" href="#"></a>.</p>
-        </div></div>
-      </div>
-      <div class="col-lg-4">
-        <div class="card-soft"><div class="card-body">
-          <h3 class="h5">Awards</h3>
-          <p>Each track gives a best paper and a best presentation award, and there is a separate student award.</p>
-          <a class="btn btn-primary w-100" data-href="conftool" href="#" target="_blank" rel="noopener">Open ConfTool</a>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== COMMITTEES ===================== -->
-<section id="committees" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Committees</h2></div>
-    <div id="chairs" class="committee-block">
-      <h3 class="h5">Chairs</h3>
-      <div class="row g-4" id="chairs-grid"></div>
-    </div>
-    <div id="organisingcommittee" class="committee-block">
-      <h3 class="h5">Organising committee</h3>
-      <p class="text-muted small">Led by IAV Hassan II, Rabat, with members in Morocco and Europe.</p>
-      <div id="organising-list"></div>
-    </div>
-    <div id="scientificcommittee" class="committee-block">
-      <h3 class="h5">Scientific committee</h3>
-      <p class="text-muted small">Reviewers for the 3D GeoInfo and SDSC tracks.</p>
-      <div id="scientific-list"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== PROGRAMME ===================== -->
-<section id="speakers" class="section sand">
-  <div class="container">
-    <div class="section-title"><h2>Keynote speakers</h2></div>
-    <div class="row g-4" id="keynotes-grid"></div>
-  </div>
-</section>
-
-<section id="workshops" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Workshops and tutorials</h2><p>Day 1, Monday 4 October, open to all registered participants.</p></div>
-    <div id="workshops-grid"></div>
-  </div>
-</section>
-
-<section id="schedule" class="section blue schedule">
-  <div class="container">
-    <div class="section-title"><h2>Conference programme</h2><p>Draft structure. Sessions and paper titles follow after the review process.</p></div>
-    <ul class="nav nav-pills" id="schedule-tabs" role="tablist"></ul>
-    <div class="card-soft"><div class="card-body">
-      <div class="tab-content" id="schedule-panes"></div>
-    </div></div>
-  </div>
-</section>
-
-<!-- ===================== INFORMATION ===================== -->
-<section id="venue" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Venue</h2></div>
-    <div class="row g-4 align-items-center">
-      <div class="col-lg-6">
-        <h3 class="h4" data-event="host">Institut Agronomique et Vétérinaire Hassan II</h3>
-        <p>IAV Hassan II is Morocco's national institute for agronomy and veterinary medicine. It also runs the country's only programme leading to the diploma of <em>ingénieur géomètre topographe</em>: the Filière des Sciences Géomatiques et Ingénierie Topographique (FSGIT), with departments of Geodesy and Topography and of Cartography and Photogrammetry, and laboratories for GNSS and digital surveying, photogrammetry and cartography, and GIS and remote sensing.</p>
-        <p>The campus is in Madinat Al Irfane, Rabat's university district, next to Mohammed V University and ENSIAS and a few minutes from Agdal and Hay Riad.</p>
-        <p class="mb-1"><i class="bi bi-geo-alt text-primary"></i> <span data-event="address">Madinat Al Irfane, B.P. 6202, Rabat-Instituts, 10101 Rabat, Morocco</span></p>
-        <p class="mb-3"><i class="bi bi-map text-primary"></i> <a id="map-link" href="#" target="_blank" rel="noopener">Open in OpenStreetMap</a></p>
-        <p class="mb-0">Rabat has been on the UNESCO World Heritage List since 2012, for its Medina, the Kasbah of the Udayas, the Hassan Tower and the early-20th-century new town. Across the Bouregreg river, the valley between Rabat and Salé is being rebuilt around the tramway and the Mohammed VI Tower.</p>
-      </div>
-      <div class="col-lg-6">
-        <iframe id="map" class="map-frame" title="Map of the conference venue" loading="lazy" src="about:blank"></iframe>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="hotels" class="section sand">
-  <div class="container">
-    <div class="section-title"><h2>Accommodation</h2><p>Participants book directly with the hotels. Distances to the venue are approximate. Conference rates, if we obtain them, will be listed here.</p></div>
-    <div class="table-wrap"><table class="table table-clean">
-      <thead><tr><th>Hotel</th><th>District</th><th>Category</th><th>Distance to venue</th></tr></thead>
-      <tbody id="hotels-body"></tbody>
-    </table></div>
-  </div>
-</section>
-
-<section id="travel" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Travel</h2></div>
-    <div class="row g-4">
-      <div class="col-md-6 col-xl-3"><div class="card-soft"><div class="card-body">
-        <h3 class="h5">By air</h3>
-        <p class="mb-0"><strong>Rabat–Salé Airport (RBA)</strong> is about 10 km from the venue, with direct flights from Paris, Madrid, Brussels, Istanbul and other European hubs. <strong>Casablanca Mohammed V (CMN)</strong>, the main intercontinental gateway, is about 100 km away and linked to Rabat by train.</p>
-      </div></div></div>
-      <div class="col-md-6 col-xl-3"><div class="card-soft"><div class="card-body">
-        <h3 class="h5">By train</h3>
-        <p class="mb-0">ONCF trains run from Casablanca airport to Casa Voyageurs, then frequent services (including the Al Boraq high-speed line) reach <strong>Rabat Agdal</strong> station, the closest to the venue, in about one hour. Rabat Ville station serves the city centre.</p>
-      </div></div></div>
-      <div class="col-md-6 col-xl-3"><div class="card-soft"><div class="card-body">
-        <h3 class="h5">Getting around</h3>
-        <p class="mb-0">Blue <em>petits taxis</em> are inexpensive and metered within Rabat. Ride-hailing apps are available. The Rabat–Salé tramway (lines 1 and 2) connects the city centre, the Medina and Salé; the venue is a short taxi ride from the Agdal stops.</p>
-      </div></div></div>
-      <div class="col-md-6 col-xl-3"><div class="card-soft"><div class="card-body">
-        <h3 class="h5">Practical</h3>
-        <p class="mb-0">Currency: Moroccan dirham (MAD). Time zone: UTC+1. Early October is usually warm and dry, 18–26 °C. Arabic and French are widely spoken; English is common at universities and hotels. Plugs: type C/E, 220 V.</p>
-      </div></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="visa" class="section sand">
-  <div class="container">
-    <div class="section-title"><h2>Visa</h2></div>
-    <div class="row g-4">
-      <div class="col-lg-7">
-        <p>Citizens of the European Union, the United Kingdom, the United States, Canada, Australia, Japan and many other countries can enter Morocco <strong>without a visa for stays up to 90 days</strong> with a passport valid for the duration of the stay. Nationals of other countries may be eligible for the Moroccan <strong>e-Visa</strong>, or must apply at a Moroccan embassy or consulate.</p>
-        <p class="mb-0">Check the requirements for your nationality well in advance on the official portal of the Ministry of Foreign Affairs (<a href="https://www.acces-maroc.ma/" target="_blank" rel="noopener">acces-maroc.ma</a>) or with the nearest Moroccan consulate.</p>
-      </div>
-      <div class="col-lg-5">
-        <div class="card-soft"><div class="card-body">
-          <h3 class="h5">Invitation letters</h3>
-          <p class="mb-0">Registered participants who need a visa can ask for an official invitation letter. Write to <a data-email="registration" href="#"></a> with your full name as in your passport, nationality, passport number, affiliation and, if you have one, your ConfTool paper ID.</p>
-        </div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== PARTNERS ===================== -->
-<section id="supporters" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Supporting organisations</h2></div>
-    <div class="logo-grid" id="supporters-grid"></div>
-  </div>
-</section>
-
-<section id="sponsors" class="section sand">
-  <div class="container">
-    <div class="section-title"><h2>Sponsors</h2></div>
-    <div class="logo-grid" id="sponsors-grid"></div>
-    <div class="row mt-5"><div class="col-lg-8">
-      <h3 class="h5">Journal partners</h3>
-      <ul class="mb-0" id="journals-list"></ul>
-    </div></div>
-  </div>
-</section>
-
-<section id="besponsor" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Become a sponsor</h2><p>Four packages are open to companies, public bodies, research centres and professional networks working on geoinformation, data and cities. Contributions are in Moroccan dirhams.</p></div>
-    <div class="row"><div class="col-xl-10">
-      <div class="tiers-stack d-md-none" id="tiers-stack"></div>
-      <div class="table-wrap d-none d-md-block"><table class="table table-clean tiers-table">
-        <caption class="visually-hidden">Sponsorship packages and what each one includes</caption>
-        <thead id="tiers-head"></thead>
-        <tbody id="tiers-body"></tbody>
-      </table></div>
-    </div></div>
-    <div class="row g-4 mt-2">
-      <div class="col-lg-5">
-        <h3 class="h5">Sponsoring a single moment</h3>
-        <p class="mb-0">Outside the four packages, you can sponsor <span id="sp-highlights"></span>. The visibility that comes with it is agreed with the organising committee.</p>
-      </div>
-      <div class="col-lg-5">
-        <h3 class="h5">How it works</h3>
-        <ol class="mb-0">
-          <li>Choose a package or a moment to sponsor.</li>
-          <li>Tell us what you would like to show or present; the organising committee helps you plan it.</li>
-          <li>You receive a proposal with the contribution and the benefits, and confirm by signing the agreement.</li>
-        </ol>
-      </div>
-    </div>
-    <div class="sponsor-contact mt-4">
-      <p class="mb-0">Partnership contact: <span id="sp-contact-name"></span>, <a data-email="sponsorship" href="#"></a>. The full sponsorship dossier is available on request.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== REGISTRATION ===================== -->
-<section id="registration" class="section blue">
-  <div class="container">
-    <div class="section-title"><h2>Registration</h2><p>Fees will be published here before registration opens on ConfTool.</p></div>
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <h3 class="h5">Packages</h3>
-        <ul class="plain-list" id="fees-grid"></ul>
-      </div>
-      <div class="col-lg-4">
-        <h3 class="h5">Additional options</h3>
-        <ul class="plain-list" id="fees-extras"></ul>
-      </div>
-      <div class="col-lg-4">
-        <h3 class="h5">Registration includes</h3>
-        <ul class="plain-list" id="fees-includes"></ul>
-      </div>
-    </div>
-    <div class="mt-4">
-      <a class="btn btn-primary btn-lg" data-href="conftool" href="#" target="_blank" rel="noopener">Register on ConfTool</a>
-    </div>
-  </div>
-</section>
-
-<section id="payment" class="section">
-  <div class="container">
-    <div class="section-title"><h2>Payment</h2></div>
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <h3 class="h5">Payment methods</h3>
-        <p>Registration is completed on ConfTool. Payment by credit card or bank transfer will be available, with details given during registration. Invoices are issued automatically. For anything about your registration or invoice, write to <a data-email="registration" href="#"></a>.</p>
-        <p class="mb-0 text-muted small">Bank details and VAT information will be published here.</p>
-      </div>
-      <div class="col-lg-6">
-        <h3 class="h5">Cancellation policy</h3>
-        <p class="mb-0">Cancellations received before the early-bird deadline are refunded minus an administration fee. Later cancellations are not refundable, but a registration can be transferred to another person from the same organisation. Author registrations linked to an accepted paper cannot be refunded.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CONTACT ===================== -->
-<section id="contact" class="section sand">
-  <div class="container">
-    <div class="section-title"><h2>Contact</h2></div>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <h3 class="h5">Address</h3>
-        <p data-event="address" class="mb-0"></p>
-      </div>
-      <div class="col-md-5">
-        <h3 class="h5">E-mail</h3>
-        <ul class="mail-list mb-0">
-          <li><a data-email="contact" href="#"></a><span>General questions</span></li>
-          <li><a data-email="program" href="#"></a><span>Papers, ConfTool, workshops</span></li>
-          <li><a data-email="registration" href="#"></a><span>Registration, payment, invitation letters</span></li>
-          <li><a data-email="sponsorship" href="#"></a><span>Sponsors and exhibitors</span></li>
+  </section>
+  <section id="dates" class="section band">
+    <div class="wrap split">
+      <header class="split-head"><h2>Important dates</h2><p class="note" data-dates-note>Submission and registration deadlines are provisional.</p></header>
+      <div class="split-body">
+        <ul id="deadlines-digest" class="digest">
+          <li><span class="date">9 April 2027</span><span>Abstract submission (extended abstracts)</span></li>
+          <li><span class="date">9 April 2027</span><span>Full paper submission (ISPRS Annals track)</span></li>
+          <li><span class="date">18 June 2027</span><span>Notification of acceptance</span></li>
+          <li><span class="date">20 July 2027</span><span>Early-bird registration closes</span></li>
         </ul>
-      </div>
-      <div class="col-md-3">
-        <h3 class="h5">Hashtag</h3>
-        <p class="mb-0" data-event="hashtag"></p>
+        <p class="actions"><a class="text-link" href="call-for-papers.html#deadlines">All important dates</a></p>
       </div>
     </div>
-  </div>
-</section>
-
+  </section>
+  <section id="keynotes" class="section">
+    <div class="wrap split">
+      <header class="split-head"><h2>Keynote speakers</h2></header>
+      <div class="split-body">
+        <ul id="keynote-names" class="keynote-names"></ul>
+        <p class="actions"><a class="text-link" href="programme.html#speakers">Keynote speakers and programme</a></p>
+      </div>
+    </div>
+  </section>
+  <section id="editions" class="section">
+    <div class="wrap split">
+      <header class="split-head"><h2>Previous editions</h2></header>
+      <div class="split-body">
+        <p>The 3D GeoInfo conference series started in 2006 and Smart Data and Smart Cities in 2016. The websites and proceedings of recent editions are linked below.</p>
+        <div class="table-scroll"><table class="table stack">
+          <caption class="visually-hidden">Previous editions of the 3D GeoInfo and Smart Data and Smart Cities conferences</caption>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Conferences</th><th scope="col">Website</th><th scope="col">Proceedings</th></tr></thead>
+          <tbody id="editions-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
 </main>
-
-<!-- ===================== FOOTER ===================== -->
+<div class="ornament" aria-hidden="true"><span></span></div>
 <footer class="site-footer">
-  <div class="container">
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <svg class="site-logo footer-logo" viewBox="15 0 470 140" role="img" aria-label="3D GeoInfo | SDSC 2027 Rabat"><g transform="translate(10,10)">
-            <path d="M33.6 118 V83 A42 42 0 1 1 106.4 83 V118" fill="none" stroke="#d4a017" stroke-width="6" stroke-linecap="round"/>
-            <g fill="none" stroke="#9dc0e3" stroke-width="2.2"><circle cx="70" cy="66" r="27"/><ellipse cx="70" cy="66" rx="12" ry="27"/><line x1="43" y1="66" x2="97" y2="66"/><path d="M46.5 52 Q70 44 93.5 52"/><path d="M46.5 80 Q70 88 93.5 80"/></g>
-            <g fill="#b5532a"><circle cx="86" cy="46" r="3.2"/><circle cx="94" cy="58" r="2.6"/><circle cx="80" cy="38" r="2.2"/><circle cx="98" cy="46" r="1.8"/><circle cx="90" cy="34" r="1.6"/><circle cx="75" cy="30" r="1.4"/></g>
-            <rect x="24" y="116" width="92" height="3" rx="1.5" fill="#9dc0e3"/>
-          </g>
-          <text x="150" y="66" font-family="Raleway, Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#ffffff">3D GeoInfo<tspan fill="#d4a017"> | </tspan><tspan fill="#b5532a">SDSC</tspan></text>
-          <text x="152" y="100" font-family="Raleway, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#ffffff" opacity=".75">RABAT<tspan dx="16">MOROCCO</tspan><tspan dx="16">2027</tspan></text></svg>
-        <p class="mt-3 mb-0">22nd International 3D GeoInfo Conference and 11th International Smart Data and Smart Cities Conference. Rabat, Morocco, 4–8 October 2027.</p>
-        <p class="mt-2 mb-0"><a data-email="contact" href="#"></a></p>
-      </div>
-      <div class="col-6 col-lg-2">
-        <h2 class="footer-head">Site</h2>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#editions">Previous editions</a></li>
-          <li><a href="#callforpapers">Call for papers</a></li>
-          <li><a href="#deadlines">Important dates</a></li>
-          <li><a href="#topics">Topics</a></li>
-          <li><a href="#schedule">Programme</a></li>
-          <li><a href="#venue">Venue</a></li>
-          <li><a href="#registration">Registration</a></li>
-          <li><a href="#besponsor">Sponsorship</a></li>
-        </ul>
-      </div>
-      <div class="col-6 col-lg-2">
-        <h2 class="footer-head">Organisations</h2>
-        <ul>
-          <li><a href="https://www.isprs.org/" target="_blank" rel="noopener">ISPRS</a></li>
-          <li><a href="https://udms.net/" target="_blank" rel="noopener">UDMS</a></li>
-          <li><a href="https://www.iav.ac.ma/" target="_blank" rel="noopener">IAV Hassan II</a></li>
-          <li><a href="https://www.ogc.org/" target="_blank" rel="noopener">OGC</a></li>
-        </ul>
-      </div>
-      <div class="col-lg-4">
-        <h2 class="footer-head">Past editions</h2>
-        <ul id="past-editions"></ul>
-      </div>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">GeoRabat <span>2027</span></p>
+      <p>22nd International 3D GeoInfo Conference and 11th International Smart Data and Smart Cities Conference. Rabat, Morocco, 4–8 October 2027.</p>
+      <p><a data-email="contact" href="mailto:contact@georabat2027.com">contact@georabat2027.com</a></p>
     </div>
-    <div class="bottom d-flex flex-wrap justify-content-between gap-2">
-      <span>© <span id="year"></span> 3D GeoInfo | SDSC 2027, IAV Hassan II, Rabat</span>
-      <span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span>
+    <div>
+      <h2 class="footer-head">Site</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="call-for-papers.html">Call for papers</a></li>
+        <li><a href="programme.html">Programme</a></li>
+        <li><a href="committees.html">Committees</a></li>
+        <li><a href="venue.html">Venue</a></li>
+        <li><a href="sponsors.html">Sponsors</a></li>
+        <li><a href="registration.html">Registration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
     </div>
+    <div>
+      <h2 class="footer-head">Organisations</h2>
+      <ul>
+        <li><a href="https://www.isprs.org/" target="_blank" rel="noopener">ISPRS</a></li>
+        <li><a href="https://udms.net/" target="_blank" rel="noopener">UDMS</a></li>
+        <li><a href="https://www.iav.ac.ma/" target="_blank" rel="noopener">IAV Hassan II</a></li>
+        <li><a href="https://www.ogc.org/" target="_blank" rel="noopener">OGC</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© GeoRabat 2027, IAV Hassan II, Rabat</span>
+    <span>Hosted by the Institut Agronomique et Vétérinaire Hassan II</span>
   </div>
 </footer>
-
-<a href="#hero" id="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
-
-<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="assets/data/site.js?v=1.4"></script>
-<script src="assets/js/main.js?v=1.4"></script>
+<noscript><p class="wrap noscript">This page lists its dates, people and tables with JavaScript. Please enable it to see them.</p></noscript>
+<script src="assets/data/site.js?v=2.0"></script>
+<script src="assets/js/main.js?v=2.0"></script>
 </body>
 </html>

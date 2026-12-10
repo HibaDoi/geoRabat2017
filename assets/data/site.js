@@ -2,17 +2,20 @@
    3D GeoInfo | SDSC 2027, Rabat
    ---------------------------------------------------------------------
    ALL EDITABLE CONTENT LIVES HERE.
-   Organisers: edit the values below, save, and reload index.html.
-   No build step is needed. Items marked "TBC" are provisional and were
-   seeded from the Sofia 2026 edition shifted by one year.
+   The site has several pages (home, call for papers, programme,
+   committees, venue, sponsors, registration, contact) and they all read
+   this file. Organisers: edit the values below, save, and reload the
+   page you are looking at. No build step is needed. Items marked "TBC"
+   are provisional and were seeded from the Sofia 2026 edition shifted
+   by one year.
    ===================================================================== */
 
 window.SITE = {
 
   /* ---------- Basic event facts ---------- */
   event: {
-    shortTitle: "3D GeoInfo | SDSC 2027",
-    title: "22nd International 3D GeoInfo Conference & 11th International Smart Data and Smart Cities Conference",
+    shortTitle: "GeoRabat 2027", // the joint event; it hosts the two conferences named in `title`
+    title: "22nd International 3D GeoInfo Conference and 11th International Smart Data and Smart Cities Conference",
     dates: "4–8 October 2027",
     datesNote: "Monday 4 to Friday 8 October",
     city: "Rabat, Morocco",
@@ -27,21 +30,24 @@ window.SITE = {
       registration: "registration@georabat2027.com" // registration, payment, invoices, invitation letters
     },
     conftool: "https://www.conftool.org/3dgeoinfo-sdsc2027/", // TBC – create the ConfTool instance
+    conftoolOpen: false, // set to true once the ConfTool instance exists: the ConfTool buttons and links then appear
     hashtag: "#GeoRabat2027",
     // Map centre for the venue (approximate – adjust if needed)
     map: { lat: 33.9784, lon: -6.8639, zoom: 15 }
   },
 
   /* ---------- Key deadlines (TBC – seeded from Sofia 2026 + 1 year) ---------- */
+  // true: the pages say once that the deadlines are provisional. false: only dates with tbc: true get a TBC tag.
+  deadlinesProvisional: true,
   deadlines: [
     { label: "Abstract submission (extended abstracts)", date: "9 April 2027", tbc: true },
     { label: "Full paper submission (ISPRS Annals track)", date: "9 April 2027", tbc: true },
     { label: "Notification of acceptance", date: "18 June 2027", tbc: true },
-    { label: "Camera-ready papers", date: "23 July 2027", tbc: true },
     { label: "Early-bird registration closes", date: "20 July 2027", tbc: true },
+    { label: "Camera-ready papers", date: "23 July 2027", tbc: true },
     { label: "Author registration deadline", date: "6 September 2027", tbc: true },
     { label: "Workshops & tutorials (Day 1)", date: "Monday 4 October 2027" },
-    { label: "Conference", date: "Monday 4 – Friday 8 October 2027" }
+    { label: "Conference", date: "Monday 4 to Friday 8 October 2027" }
   ],
 
   /* ---------- Topics ---------- */
@@ -201,7 +207,7 @@ window.SITE = {
     { name: "Rabat Marriott Hotel", area: "Souissi", stars: 5, distance: "≈ 3 km", url: "https://www.marriott.com/" },
     { name: "The View Hotel Rabat", area: "Hay Riad", stars: 5, distance: "≈ 3 km", url: "" },
     { name: "Ibis Rabat Agdal", area: "Agdal", stars: 3, distance: "≈ 3 km", url: "https://all.accor.com/" },
-    { name: "Le Diwan Rabat – MGallery", area: "City centre", stars: 4, distance: "≈ 5 km", url: "https://all.accor.com/" },
+    { name: "Le Diwan Rabat MGallery", area: "City centre", stars: 4, distance: "≈ 5 km", url: "https://all.accor.com/" },
     { name: "ONOMO Hotel Rabat Terminus", area: "Rabat Ville station", stars: 4, distance: "≈ 5 km", url: "" },
     { name: "Hôtel Tour Hassan Palace", area: "City centre", stars: 5, distance: "≈ 6 km", url: "" },
     { name: "Riads in the Medina (various)", area: "Medina / Udayas", stars: 0, distance: "≈ 7 km", url: "" }
@@ -233,10 +239,10 @@ window.SITE = {
   sponsorship: {
     currency: "MAD",
     tiers: [
-      { name: "Bronze",   price: "10,000",  colour: "#8a5a2b" },
-      { name: "Silver",   price: "30,000",  colour: "#8c8c8c" },
-      { name: "Gold",     price: "60,000",  colour: "#c4962c" },
-      { name: "Platinum", price: "100,000", colour: "#0b3d2a" }
+      { name: "Bronze",   price: "10,000" },
+      { name: "Silver",   price: "30,000" },
+      { name: "Gold",     price: "60,000" },
+      { name: "Platinum", price: "100,000" }
     ],
     benefits: [
       { label: "Full registrations",                      values: ["1", "1", "2", "3"] },
