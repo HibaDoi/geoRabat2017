@@ -112,9 +112,8 @@ the current page.
   empty until the titles are known.
 - Committees: fill `organisingCommittee` and `scientificCommittee` with `{ name, affiliation }`. A draft
   scientific committee based on the Sofia 2026 list is kept locally in `versions/scientific-committee-draft.md`.
-  Those names move into `scientificCommittee` only after the general chair approves them and the people
-  have agreed to serve. Until then `previousScientificCommittee.members` shows the Sofia 2026 committee
-  under its own heading, "Scientific committee of the previous edition". Empty that list to remove it.
+  It is now published in `scientificCommittee`, together with the names added for Rabat, as one list sorted
+  by first name with surnames in capitals.
 - Previous editions: each entry of `pastEditions` has `year`, `label` ("City, Country: conferences"), `url`
   and a `proceedings` list of `{ label, url }`. It feeds the Previous editions table on the home page.
   Use `proceedingsNote` for a sentence when there is no link yet.
