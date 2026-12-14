@@ -103,6 +103,12 @@
     : `<ul class="people">${arr.map((m) => `<li><span class="name">${esc(m.name)}</span><span class="aff">${esc(m.affiliation)}</span></li>`).join("")}</ul>`;
   fill("#organising-list", () => people(S.organisingCommittee, "The members of the local organising committee will be listed here."));
   fill("#scientific-list", () => people(S.scientificCommittee, "The scientific committee will be listed here in early 2027."));
+  // Committee of the previous edition: a compact list, shown only when it has members
+  const prev = (S.previousScientificCommittee || {}).members || [];
+  if (prev.length && $("#previous-committee")) {
+    fill("#previous-committee-list", () => `<ul class="people compact">${prev.map((m) => `<li><span class="name">${esc(m.name)}</span>${m.affiliation ? `, <span class="aff">${esc(m.affiliation)}</span>` : ""}</li>`).join("")}</ul>`);
+    $("#previous-committee").hidden = false;
+  }
 
   /* ---------- Keynotes ---------- */
   const keynoteNotice = "Keynote speakers will be announced in 2027.";
