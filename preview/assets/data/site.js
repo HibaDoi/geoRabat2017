@@ -214,6 +214,7 @@ window.SITE = {
     { name: "Carlos VIEIRA", affiliation: "Federal University of Santa Catarina, Brazil" },
     { name: "Carmen FEMENIA-RIBERA", affiliation: "Universitat Politècnica de València, Spain" },
     { name: "César CÁRDENAS", affiliation: "Tecnológico de Monterrey in Guadalajara, Mexico" },
+    { name: "Chaimaa DELASSE", affiliation: "CNRS, IRSTV (FR 2488), France" },
     { name: "Charalabos IOANNIDIS", affiliation: "National Technical University of Athens, Greece" },
     { name: "Charisse GRIFFITH-CHARLES", affiliation: "The University of the West Indies, St. Augustine, Trinidad and Tobago" },
     { name: "Charl-Thom BAYER", affiliation: "Land Portal Foundation, The Netherlands" },
