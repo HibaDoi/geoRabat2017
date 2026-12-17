@@ -489,8 +489,13 @@
     `<tr><td>${esc(d.label)}</td><td class="date">${esc(d.date)}${dtag(d)}</td></tr>`).join(""));
   fill("#deadlines-digest", () => deadlines.slice(0, 4).map((d) =>
     `<li><span class="date">${esc(d.date)}</span><span>${esc(d.label)}${dtag(d)}</span></li>`).join(""));
+  // The months on the Call for papers routes come from the same list (data-deadline = its position)
+  $$("[data-deadline]").forEach((el) => {
+    const d = deadlines[+el.dataset.deadline];
+    if (d) el.textContent = d.date;
+  });
   $$("[data-dates-note]").forEach((el) => {
-    if (S.deadlinesProvisional) el.textContent = "Submission and registration deadlines are provisional.";
+    if (S.deadlinesProvisional) el.textContent = "Exact dates will be announced in late January or early February 2027.";
     else el.innerHTML = `Dates marked ${tag(true)} are provisional.`;
   });
 
@@ -631,7 +636,13 @@
 
   /* ---------- Registration ---------- */
   const F = S.fees || {};
-  fill("#fees-grid", () => (F.packages || []).map((p) => `<li>${esc(p.name)}${p.days ? ` (${esc(p.days)})` : ""}</li>`).join(""));
+  // One card per package, with the two circles of Topics as its emblem: both lit, or only its own conference's
+  fill("#fees-grid", () => (F.packages || []).map((p) => {
+    const track = ["both", "geoinfo", "sdsc"].includes(p.track) ? p.track : "both";
+    return `<li class="fee-card is-${track}"><span class="fee-mark" aria-hidden="true"><i></i><i></i></span>` +
+      `<h3 class="fee-name">${esc(p.name)}</h3>${p.days ? `<p class="fee-days">${esc(p.days)}</p>` : ""}` +
+      `<p class="fee-price">Fee to be announced</p></li>`;
+  }).join(""));
   fill("#fees-extras", () => (F.extras || []).map((x) => `<li>${esc(x.label)}</li>`).join(""));
   fill("#fees-includes", () => (F.includes || []).map((x) => `<li>${esc(x)}</li>`).join(""));
 
@@ -640,21 +651,25 @@
   const tiers = SP.tiers || [];
   const benefits = SP.benefits || [];
   const price = (t) => `<span class="price">${esc(t.price)} ${esc(SP.currency)}</span>`;
-  fill("#tiers-head", () => `<tr><th scope="col">Benefit</th>${tiers.map((t) =>
-    `<th scope="col" class="tier-col">${esc(t.name)}${price(t)}</th>`).join("")}</tr>`);
-  fill("#tiers-body", () => benefits.map((b) => `<tr><th scope="row">${esc(b.label)}</th>${(b.values || []).map((v) =>
-    v ? `<td>${esc(v)}</td>` : '<td class="none"><span aria-hidden="true">–</span><span class="visually-hidden">Not included</span></td>').join("")}</tr>`).join(""));
-  // Phones: one block per package listing only what it includes ("Yes" is implied, other values are shown)
-  fill("#tiers-stack", () => tiers.map((t, i) =>
-    `<div class="tier-block"><h3>${esc(t.name)} ${price(t)}</h3><ul class="plain-list">${benefits.filter((b) => (b.values || [])[i]).map((b) => {
+  // One card per package: the logo's arch in the tier's colour, then what the package includes.
+  // "Yes" needs no word; any other value ("3", "Priority", "Yes, plus press") is shown on the right.
+  fill("#tiers-cards", () => tiers.map((t, i) => {
+    const rows = benefits.filter((b) => (b.values || [])[i]).map((b) => {
       const v = String(b.values[i]);
-      return `<li>${esc(b.label)}${v === "Yes" ? "" : v.startsWith("Yes, ") ? `, ${esc(v.slice(5))}` : `: ${esc(v)}`}</li>`;
-    }).join("")}</ul></div>`).join(""));
+      const extra = v === "Yes" ? "" : v.startsWith("Yes, ") ? v.slice(5) : v;
+      return `<li><span>${esc(b.label)}</span>${extra ? `<b>${esc(extra)}</b>` : ""}</li>`;
+    }).join("");
+    const tone = /^#[0-9a-f]{6}$/i.test(t.color || "") ? ` style="--tier:${t.color}"` : "";
+    return `<li class="tier"${tone}><div class="tier-arch">` +
+      `<span class="tier-seal"><img src="assets/img/logo-mark-512.png" alt="" width="66" height="66"></span>` +
+      `<h3 class="tier-name">${esc(t.name)}</h3><p class="tier-price">${esc(t.price)} <span>${esc(SP.currency)}</span></p>` +
+      `</div><ul class="tier-list">${rows}</ul></li>`;
+  }).join(""));
   const joinList = (arr) => arr.length < 2 ? (arr[0] || "") : `${arr.slice(0, -1).join(", ")} and ${arr[arr.length - 1]}`;
   if (SP.highlights) setText("#sp-highlights", joinList(SP.highlights));
   if (SP.contactName) setText("#sp-contact-name", SP.contactName);
 
-  /* ---------- Supporters, sponsors, journal partners ---------- */
+  /* ---------- Supporters and sponsors ---------- */
   // Organisations with a logo file go in a row of logos; the others are listed by name
   const orgs = (arr) => {
     const linked = (o, inner) => o.url ? ext(o.url, inner) : inner;
@@ -672,8 +687,6 @@
     const sponsors = S.sponsors || [];
     return sponsors.length ? orgs(sponsors) : notice("Sponsors will be listed here as agreements are signed.");
   });
-  fill("#journals-list", () => (S.journalPartners || []).map((j) =>
-    `<li>${j.url ? ext(j.url, esc(j.name)) : esc(j.name)}${j.note ? `, ${esc(j.note)}` : ""}</li>`).join(""));
 
   /* ---------- Past editions (Previous editions table and footer list) ---------- */
   // A label "City, Country: conferences" is split at the colon for the table.

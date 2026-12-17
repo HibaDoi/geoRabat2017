@@ -58,7 +58,7 @@ known yet, say so in one sentence.
 | `assets/img/favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png` | Icons for the browser tab and for phone home screens. |
 | `assets/img/og-image.png` | Preview image used when a page is shared. |
 | `assets/img/speakers/` | Portraits of the keynote speakers, one square JPEG each, named `first-last.jpg`. |
-| `assets/img/hero-bg.jpg` | Rabat photo on the home page. Alternates: `hero-alt-*.jpg`. |
+| `assets/img/hero-mausoleum.jpg` | Rabat photo on the home page: a 960×1200 crop of `hero-bg.jpg` centred on the mausoleum, so its green roof sits under the tip of the arch. Alternates: `hero-alt-*.jpg`. |
 
 The `versions/` folder is local only. It is listed in `.gitignore` and is not published. It holds:
 
@@ -106,6 +106,12 @@ paths that start at the site root (`/#venue`).
   Remondino was added on 17 December 2026 (photo and title from his FBK 3DOM profile page). With four speakers
   the grid runs full width, four across; `talk` is
   empty until the titles are known.
+- Call for papers: the submission types are two routes to publication (ISPRS Annals, ISPRS Archives), each four
+  stops on a hairline with the gold diamond of the footer ornament (filled where there is a deadline, its month in
+  italic above). The applied and industry session was removed on 17 December 2026 until the chairs confirm it
+  (the old text is in git history). The text is in `index.html`; the
+  months on the stops come from `deadlines` in `site.js` (`data-deadline` is the row's position in that list).
+  Awards and the number of reviewers are "announced later" until decided.
 - Topics: two overlapping circles, 3D GeoInfo and Smart Data and Smart Cities, with the shared topics in the
   overlap. Each topic in `topics` (`common`, `geoinfo`, `sdsc`) is `{ short, text }`: `short` is the name on
   the tag, `text` the full wording shown under the circles when the tag is pointed at or chosen. Choosing a
@@ -143,6 +149,8 @@ paths that start at the site root (`/#venue`).
   "Map data © OpenStreetMap contributors" must stay under it (ODbL licence).
 - Hotels (Accommodation): each entry in `hotels` is a card in a row that moves slowly on its own, round and
   round, and a numbered pin on a second copy of the travel map, which opens framed on the hotels and the campus.
+  On wide screens the row (left, three fifths) and the map (right) share one full-width line, like the film and
+  the Google map in Venue (`.media-pair`); on phones they stack.
   The row stops while it is pointed at or has the focus, while a card's map is open, and for a few seconds
   after the visitor moves it; the Pause button stops it for good, and it starts paused for visitors who ask
   for reduced motion. Pointing at a card lights up its pin; clicking a card flies the map to it; clicking a
@@ -168,11 +176,20 @@ paths that start at the site root (`/#venue`).
 - Chairs: the Chairs section stays hidden until a chair has a real name.
 - Supporters and sponsors: an entry with a `logo` file is shown as a logo, the others by name. The Sponsors
   section stays hidden while `sponsors` is empty.
+- Registration: each entry in `fees.packages` is a white card; its `track` (`both`, `geoinfo`, `sdsc`) draws
+  the two circles of Topics as an emblem, with only its own conference's circle filled. The cards say "Fee to be
+  announced" until fees are published. `fees.includes` and `fees.extras` are lists marked with gold diamonds.
+- Become a sponsor: the logo sits above the heading, and each package in `sponsorship.tiers` is a card under the
+  logo's arch in its own `color` (taken from the logo: camel, sage, the arch's gold, the towers' teal), with the
+  logo on a white seal, the name and the price, then what the package includes. A colour must keep white text
+  readable (3:1 or more against white). Four across from 1100px, two on tablets, one on phones.
 - ConfTool: `event.conftool` holds the address. While `event.conftoolOpen` is `false` the ConfTool buttons are
   removed and ConfTool links become plain text, so no visitor lands on a page that does not exist. Set it to
   `true` once the ConfTool instance is open.
-- Deadlines: while `deadlinesProvisional` is `true` the pages say once that the deadlines are provisional.
-  Set it to `false` when they are confirmed; then only the dates that still have `tbc: true` carry a TBC tag.
+- Deadlines: shown as months only (for example "April 2027") until the exact dates are set. While
+  `deadlinesProvisional` is `true` the pages say once that exact dates will be announced in late January or
+  early February 2027. When the dates are set, write them in full and set it to `false`; then only the dates
+  that still have `tbc: true` carry a TBC tag.
 - E-mail: `event.emails` holds the four addresses; a link with `data-email="sponsorship"` is filled with
   that address.
 
@@ -218,7 +235,7 @@ proposals for individual partners are not published; the dossier is sent on requ
 
 | File | Subject | Author | Licence |
 |------|---------|--------|---------|
-| `hero-bg.jpg` | Mausoleum of Mohammed V with the Mohammed VI Tower | Petar Milošević | CC BY-SA 4.0 |
+| `hero-bg.jpg`, `hero-mausoleum.jpg` (crop) | Mausoleum of Mohammed V with the Mohammed VI Tower (the crop leaves the tower out) | Petar Milošević | CC BY-SA 4.0 |
 | `hero-alt-hassan-tower.jpg` | Hassan Tower | Grace Tankard | CC BY 2.0 |
 | `hero-alt-kasbah.jpg` | Kasbah of the Udayas and the Bouregreg estuary | Seth767 | CC BY-SA 4.0 |
 

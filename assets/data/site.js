@@ -61,7 +61,7 @@ window.SITE = {
             "a blue petit taxi, inexpensive and metered",
             "a city bus"
           ] }
-        ], note: "Taxis also wait outside the terminal." },
+        ], note: "The blue petits taxis do not serve the airport; cream grands taxis wait outside the terminal." },
         { id: "cmn", title: "From Casablanca airport", modes: ["rail", "tram1", "taxi"], lines: ["rail", "tram1"], steps: [
           { text: "Land at Casablanca Mohammed V (CMN) and take the train from the airport station to Casa Voyageurs." },
           { at: "rabat-agdal", text: "Change for Rabat-Agdal or Rabat-Ville, about one hour away; the Al Boraq high-speed trains stop at Rabat-Agdal." },
@@ -80,16 +80,16 @@ window.SITE = {
     }
   },
 
-  /* ---------- Key deadlines (TBC – seeded from Sofia 2026 + 1 year) ---------- */
+  /* ---------- Key deadlines (months only until the exact dates are set) ---------- */
   // true: the pages say once that the deadlines are provisional. false: only dates with tbc: true get a TBC tag.
   deadlinesProvisional: true,
   deadlines: [
-    { label: "Abstract submission (extended abstracts)", date: "9 April 2027", tbc: true },
-    { label: "Full paper submission (ISPRS Annals track)", date: "9 April 2027", tbc: true },
-    { label: "Notification of acceptance", date: "18 June 2027", tbc: true },
-    { label: "Early-bird registration closes", date: "20 July 2027", tbc: true },
-    { label: "Camera-ready papers", date: "23 July 2027", tbc: true },
-    { label: "Author registration deadline", date: "6 September 2027", tbc: true },
+    { label: "Abstract submission (extended abstracts)", date: "April 2027", tbc: true },
+    { label: "Full paper submission (ISPRS Annals track)", date: "April 2027", tbc: true },
+    { label: "Notification of acceptance", date: "June 2027", tbc: true },
+    { label: "Early-bird registration closes", date: "July 2027", tbc: true },
+    { label: "Camera-ready papers", date: "July 2027", tbc: true },
+    { label: "Author registration deadline", date: "September 2027", tbc: true },
     { label: "Conference", date: "Monday 4 to Friday 8 October 2027" }
   ],
 
@@ -158,7 +158,7 @@ window.SITE = {
     { name: "Imane Jeddoub", affiliation: "University of Liège, Belgium" },
     { name: "Khaoula Kanna", affiliation: "TUM, Germany" },
     { name: "Hiba Doi", affiliation: "TU Delft, Netherlands" },
-    { name: "Chaimaa Delasse", affiliation: "Nantes, France" },
+    { name: "Chaimaa Delasse", affiliation: "CNRS, IRSTV (FR 2488), France" },
     { name: "Imane Meliana", affiliation: "IAV Hassan II, Morocco" },
     { name: "Nabil El Barhoumi", affiliation: "IAV Hassan II, Morocco" },
     { name: "Houda Harmouche", affiliation: "IAV Hassan II, Morocco" },
@@ -565,10 +565,11 @@ window.SITE = {
 
   /* ---------- Registration (prices to be announced) ---------- */
   fees: {
+    // `track`: which conference the package covers, drawn as the two circles of Topics (both, geoinfo, sdsc)
     packages: [
-      { name: "Joint event (all days)", days: "3D GeoInfo + SDSC" },
-      { name: "3D GeoInfo only", days: "Days 2–3" },
-      { name: "SDSC only", days: "Days 3–5" }
+      { name: "Joint event (all days)", days: "3D GeoInfo + SDSC", track: "both" },
+      { name: "3D GeoInfo only", days: "Days 2–3", track: "geoinfo" },
+      { name: "SDSC only", days: "Days 3–5", track: "sdsc" }
     ],
     extras: [
       { label: "Accompanying person (social events only)" },
@@ -588,11 +589,13 @@ window.SITE = {
      `values` in each benefit row follow the order of `tiers`. Use "" for "not included". */
   sponsorship: {
     currency: "MAD",
+    // `color`: the tier's colour, taken from the logo (camel, the sage of the gardens, the gold of the arch, the
+    // teal of the towers). White text sits on it: keep it dark enough (at least 3:1 against white).
     tiers: [
-      { name: "Bronze",   price: "10,000" },
-      { name: "Silver",   price: "30,000" },
-      { name: "Gold",     price: "60,000" },
-      { name: "Platinum", price: "100,000" }
+      { name: "Bronze",   price: "10,000",  color: "#8C6B4F" },
+      { name: "Silver",   price: "30,000",  color: "#4E7A62" },
+      { name: "Gold",     price: "60,000",  color: "#B88038" },
+      { name: "Platinum", price: "100,000", color: "#24505E" }
     ],
     benefits: [
       { label: "Full registrations",                      values: ["1", "1", "2", "3"] },
@@ -618,10 +621,6 @@ window.SITE = {
   ],
   sponsors: [
     // { name: "Company", tier: "Gold", url: "https://…", logo: "assets/img/sponsors/company.png" }
-  ],
-  journalPartners: [
-    { name: "ISPRS International Journal of Geo-Information (MDPI)", note: "special issue to be confirmed", url: "https://www.mdpi.com/journal/ijgi" },
-    { name: "Geomatics (MDPI)", note: "special issue to be confirmed", url: "https://www.mdpi.com/journal/geomatics" }
   ],
 
   /* ---------- Past editions (Previous editions table and footer) ----------
